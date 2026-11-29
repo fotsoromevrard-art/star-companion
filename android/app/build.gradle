@@ -25,7 +25,7 @@ android {
     namespace = "local.starcompanion.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "local.starcompanion.app"
+        applicationId "local.leonardo.secrets"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode starCompanionVersionCode
@@ -58,7 +58,7 @@ android {
     }
     applicationVariants.all { variant ->
         variant.outputs.all {
-            outputFileName = "Star-Companion-${variant.versionName}-android-${variant.buildType.name}.apk"
+            outputFileName = "Leonard-de-Vinci-${variant.versionName}-android-${variant.buildType.name}.apk"
         }
     }
 }

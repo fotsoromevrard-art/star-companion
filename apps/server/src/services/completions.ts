@@ -223,6 +223,11 @@ const mergeConversation = <Role extends string, Content = string>(
   return merged;
 };
 
+const ADAPTIVE_MIN_TOKENS = 4096;
+
+export const anthropicRejectsSampling = (model: string) =>
+  /claude-(?:opus-4-[78](?!\d)|(?:sonnet|opus|haiku|fable|mythos)-(?:[5-9])(?!\d))/i.test(model);
+
 export const toAnthropicPayload = ({
   settings,
   messages,
@@ -251,11 +256,21 @@ export const toAnthropicPayload = ({
     [{ type: "text" as const, text: "Continue the conversation." }]
   );
 
+  // Recent Claude models reject sampling parameters, and their max_tokens also covers
+  // thinking, so a very small cap can come back with no visible text.
+  const adaptive = anthropicRejectsSampling(settings.model);
+  const requestedTokens = maxTokens ?? settings.maxTokens;
+
   return {
     model: settings.model,
-    max_tokens: maxTokens ?? settings.maxTokens,
-    temperature: temperature ?? settings.temperature,
-    top_p: settings.topP,
+    max_tokens: adaptive ? Math.max(requestedTokens, ADAPTIVE_MIN_TOKENS) : requestedTokens,
+    ...(adaptive
+      ? {}
+      : {
+          temperature: temperature ?? settings.temperature,
+          // Several models refuse temperature and top_p together; 1 is the API default.
+          ...(settings.topP < 1 ? { top_p: settings.topP } : {})
+        }),
     stream,
     ...(system ? { system } : {}),
     messages: anthropicMessages

@@ -1,7 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { App } from "./App";
+import { LeonardoApp } from "./leonardo/LeonardoApp";
 import "./styles.css";
+import "./leonardo/leonardo.css";
 
 // Chromium can switch a pointer-focused control to :focus-visible after an unrelated key press.
 // Keep that control pointer-focused until it loses focus; a later Tab focus still gets a ring.
@@ -22,6 +23,6 @@ document.addEventListener("focusout", (event) => {
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
-    <App />
+    <LeonardoApp />
   </React.StrictMode>
 );

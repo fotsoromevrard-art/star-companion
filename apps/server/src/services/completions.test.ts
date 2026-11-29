@@ -277,6 +277,16 @@ describe("vision provider payload contracts", () => {
       { type: "image", source: { type: "base64", media_type: "image/jpeg", data: "BAUG" } }
     ]);
   });
+  it("omits sampling parameters for recent Claude models and keeps room for thinking", () => {
+    const recent = toAnthropicPayload({ settings: createSettings({ activeProvider: "anthropic", model: "claude-sonnet-5-5" }), messages, stream: false, maxTokens: 16 });
+    assert.equal("temperature" in recent, false);
+    assert.equal("top_p" in recent, false);
+    assert.equal(recent.max_tokens, 4096);
+    const older = toAnthropicPayload({ settings: createSettings({ activeProvider: "anthropic", model: "claude-haiku-4-5" }), messages, stream: false });
+    assert.equal(older.temperature, 0.8);
+    assert.equal("top_p" in older, false);
+    assert.equal(older.max_tokens, 800);
+  });
   it("builds ordered Gemini text/inlineData parts", () => {
     const body = toGeminiPayload({ settings: createSettings({ activeProvider: "google-gemini" }), messages });
     assert.deepEqual(body.contents[0]?.parts, [

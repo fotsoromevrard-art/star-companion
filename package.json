@@ -40,6 +40,7 @@
     "mobile-backend:start": "npm run start --prefix apps/mobile-backend",
     "mobile-backend:smoke": "node scripts/mobile/smoke-mobile-backend.mjs",
     "test:server": "npm run test --prefix apps/server",
+    "test:leonardo": "node apps/server/node_modules/tsx/dist/cli.mjs --test scripts/leonardo/game.test.ts",
     "test:api": "node --disable-warning=ExperimentalWarning scripts/smoke-api.mjs",
     "test:e2e": "npm run test:e2e --prefix apps/web",
     "perf:seed": "node --disable-warning=ExperimentalWarning scripts/perf/seed.mjs",

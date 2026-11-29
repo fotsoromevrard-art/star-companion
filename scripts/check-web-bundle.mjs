@@ -43,12 +43,8 @@ if (initialJavaScriptBytes > maxInitialJavaScriptBytes) {
   );
 }
 
-const requiredPageChunks = [
-  "src/pages/ChatPage.tsx",
-  "src/pages/CharactersPage.tsx",
-  "src/pages/DocsPage.tsx",
-  "src/pages/SettingsPage.tsx"
-];
+// The game screens load up front; the full technical settings stay behind a lazy chunk.
+const requiredPageChunks = ["src/leonardo/AdvancedSettings.tsx"];
 const entryDynamicImports = new Set(manifest[entryKey].dynamicImports ?? []);
 const missingPageChunks = requiredPageChunks.filter((key) => !entryDynamicImports.has(key));
 if (missingPageChunks.length > 0) {

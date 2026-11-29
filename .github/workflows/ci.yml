@@ -1,10 +1,9 @@
 name: CI
 
+# Contrôles d'origine de Star Companion, à lancer à la main : les tests de bout en bout (apps/web/e2e)
+# visent l'ancienne interface, remplacée par le jeu. Voir leonardo-apk.yml pour l'APK.
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read

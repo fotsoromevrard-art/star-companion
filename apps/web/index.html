@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#121318" />
-    <link rel="icon" type="image/png" href="/app-logo-v2.png" />
+    <meta name="theme-color" content="#1b100a" />
+    <link rel="icon" type="image/png" href="/leonardo/icon.png" />
     <script>
       (() => {
         const defaults = { themeMode: "system", fontSize: "standard", lineHeight: "comfortable", chatWidth: "standard", messageSpacing: "standard", contrast: "standard", motion: "system", backgroundOverlay: 0.55, backgroundBlur: "subtle", characterStyle: "full" };
@@ -32,10 +32,10 @@
         Object.assign(root.dataset, { themePreference: prefs.themeMode, theme, fontSize: prefs.fontSize, lineHeight: prefs.lineHeight, chatWidth: prefs.chatWidth, messageSpacing: prefs.messageSpacing, contrast: prefs.contrast, motionPreference: prefs.motion, motion, backgroundBlur: prefs.backgroundBlur, characterStyle: prefs.characterStyle });
         root.style.colorScheme = theme;
         root.style.setProperty("--chat-background-overlay", String(prefs.backgroundOverlay));
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#121318" : "#f5f5f7";
+        document.querySelector('meta[name="theme-color"]').content = "#1b100a";
       })();
     </script>
-    <title>星伴 / Star Companion</title>
+    <title>Léonard de Vinci — Secrets de la Création</title>
   </head>
   <body>
     <div id="root"></div>

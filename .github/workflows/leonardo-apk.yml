@@ -1,0 +1,41 @@
+# Fabrique l'APK d'essai (debug) du jeu. Résultat : onglet « Actions » > exécution > « Artifacts ».
+name: APK Léonard
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run version:generate
+      - run: chmod +x android/gradlew
+      - name: Compiler l'application et l'APK
+        run: npm run mobile:build:android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leonard-de-Vinci-APK
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Tests du jeu et du moteur
+        run: |
+          npm run test:leonardo
+          npm run test:server
