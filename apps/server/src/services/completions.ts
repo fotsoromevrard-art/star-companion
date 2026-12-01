@@ -312,7 +312,10 @@ export const toGeminiPayload = ({
     generationConfig: {
       temperature: temperature ?? settings.temperature,
       topP: settings.topP,
-      maxOutputTokens: maxTokens ?? settings.maxTokens
+      // Thinking models count their reasoning in this cap, like recent Claude models.
+      maxOutputTokens: /gemini-[3-9]/i.test(settings.model)
+        ? Math.max(maxTokens ?? settings.maxTokens, ADAPTIVE_MIN_TOKENS)
+        : (maxTokens ?? settings.maxTokens)
     }
   };
 };

@@ -287,6 +287,12 @@ describe("vision provider payload contracts", () => {
     assert.equal("top_p" in older, false);
     assert.equal(older.max_tokens, 800);
   });
+  it("keeps room for thinking on recent Gemini models", () => {
+    const recent = toGeminiPayload({ settings: createSettings({ activeProvider: "google-gemini", model: "gemini-3.8-flash" }), messages, maxTokens: 8 });
+    assert.equal(recent.generationConfig.maxOutputTokens, 4096);
+    const older = toGeminiPayload({ settings: createSettings({ activeProvider: "google-gemini", model: "gemini-2.5-flash" }), messages, maxTokens: 8 });
+    assert.equal(older.generationConfig.maxOutputTokens, 8);
+  });
   it("builds ordered Gemini text/inlineData parts", () => {
     const body = toGeminiPayload({ settings: createSettings({ activeProvider: "google-gemini" }), messages });
     assert.deepEqual(body.contents[0]?.parts, [

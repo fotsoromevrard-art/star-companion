@@ -4,7 +4,7 @@ export type Kind = "anthropic" | "google-gemini" | "openai-compatible";
 
 export const KINDS: Record<Kind, { label: string; url: string; models: string[] }> = {
   anthropic: { label: "Anthropic (Claude)", url: "https://api.anthropic.com/v1", models: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"] },
-  "google-gemini": { label: "Google (Gemini)", url: "https://generativelanguage.googleapis.com/v1beta", models: ["gemini-2.5-flash"] },
+  "google-gemini": { label: "Google (Gemini)", url: "https://generativelanguage.googleapis.com/v1beta", models: ["gemini-3.8-flash"] },
   "openai-compatible": { label: "OpenAI ou service compatible", url: "https://api.openai.com/v1", models: [] }
 };
 
