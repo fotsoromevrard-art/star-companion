@@ -30,6 +30,18 @@ const linked = (state: ProgressState, a: string[], b: string[]) =>
 
 export const TREASURES: Treasure[] = [
   {
+    id: "baguette",
+    kind: "tresor",
+    title: "La baguette du maître",
+    riddle: "Quelque chose repose sur l'établi. Demande-lui ce que c'est.",
+    origin: "fiction",
+    page: "Tu as remarqué ma baguette. Elle est le prolongement de la volonté du maître. Dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité.",
+    reveal: "Le visiteur s'intéresse à la baguette posée sur ton établi. Avec tes mots, sur le ton de la confidence, dis qu'elle est le prolongement de la volonté du maître : dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité. Puis demande-lui ce qu'il voudrait changer, ou quelle parole il prononcerait.",
+    isOpen: (_state, turn) =>
+      hasAnyWord(turn.text, ["baguettes?", "baton magique", "wand"]) &&
+      !hasAnyWord(turn.text, ["pain", "boulanger", "boulangerie", "chinoises?", "tambour"])
+  },
+  {
     id: "miroir",
     kind: "tresor",
     title: "L'écriture au miroir",

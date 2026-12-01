@@ -50,14 +50,16 @@ joueurs, il faudrait un serveur intermédiaire qui garde la vôtre (non fourni i
 ## 3. Changer l'image de Léonard
 
 Le jeu utilise votre portrait, détouré (fond bleu retiré, épaule gauche prolongée de quelques pixels) :
-`scripts/leonardo/portrait.png`. La main et la baguette sont ajoutées par le script (fonction
-`with_wand`) ; votre image reste intacte dans `portrait.png`.
+`scripts/leonardo/portrait.png`.
 
 - **Dans le jeu seulement :** remplacer `apps/web/public/leonardo/leonardo.png` (PNG à fond
   transparent, buste cadré au ras du bas de l'image).
 - **Jeu, icône et écran de démarrage :**
   `python3 scripts/leonardo/generate-art.py --portrait mon_leonard.png` (nécessite Pillow).
-  Avec cette option, la baguette n'est pas ajoutée. Sans option, la commande repart de `portrait.png`.
+  Sans option, la commande repart de `portrait.png`.
+
+La baguette posée sur l'établi est une image à part (`apps/web/public/leonardo/baguette.png`). Ce que
+Léonard en dit se trouve dans `character.ts` (« LA BAGUETTE ») et `treasures.ts`.
 
 ## 4. Modifier le jeu
 

@@ -49,6 +49,9 @@
 .leo-master.is-thinking { animation-duration: 1.4s; }
 .leo-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 82% 68%, rgba(255, 184, 82, 0.34), transparent 34%), linear-gradient(transparent 55%, rgba(20, 10, 4, 0.35)); animation: leo-flicker 3.3s steps(6) infinite; }
 .leo-scene-large { height: auto; flex: 1; min-height: 200px; }
+/* L'établi, au premier plan, et la baguette qui y repose. */
+.leo-bench { position: absolute; left: 0; right: 0; bottom: 0; height: 15%; border-top: 3px solid #1b100a; background: linear-gradient(#a87448 0 4px, #7a4e2c 4px 55%, #4f2f1a 55% calc(55% + 2px), #6b4225 calc(55% + 2px)); }
+.leo-wand { position: absolute; bottom: 1.5%; left: 50%; height: 12%; max-width: 90%; object-fit: contain; transform: translateX(-50%); }
 @keyframes leo-breathe { 50% { transform: translate(-50%, 3px); } }
 @keyframes leo-flicker { 30% { opacity: 0.78; } 55% { opacity: 1; } 70% { opacity: 0.86; } }
 

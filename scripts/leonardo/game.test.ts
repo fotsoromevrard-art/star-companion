@@ -57,6 +57,10 @@ describe("progression par la curiosité", () => {
     const rich = "Je pense que les anges volent comme les oiseaux, avec des ailes et des muscles";
     assert.ok(opened([ask("Bonjour maître"), ask("Que fais-tu aujourd'hui ?"), ask(rich)]).includes("ange-poids"));
   });
+  it("révèle la baguette dès la première question à son sujet, mais pas pour du pain", () => {
+    assert.ok(opened([ask("On dirait une baguette magique !")]).includes("baguette"));
+    assert.equal(opened([ask("Aimes-tu la baguette de pain ?")]).includes("baguette"), false);
+  });
   it("n'ouvre aucun secret avant que la conversation ait commencé", () => {
     assert.equal(opened([ask("Et si le soleil était une graine qui rêve la forme des oiseaux ?")]).includes("soleil-immobile"), false);
   });
