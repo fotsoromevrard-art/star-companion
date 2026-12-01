@@ -143,6 +143,60 @@ def medallion(face):
     return result
 
 
+HAND = (
+    "....oo........",
+    "...oLLo.......",
+    "...oLMo.ooo...",
+    "..oLMMooLLLo..",
+    "..oLMoLLLMMSo.",
+    ".oLMMoooooooo.",
+    ".oLMMoLLLMMSo.",
+    ".oLMMooooooo..",
+    ".oLMMoLLMMSo..",
+    ".oLMMMooooo...",
+    "..oMMMoLMSo...",
+    "..oSMMMoooo...",
+    "...oSSSSo.....",
+    "....oooo......",
+)
+
+
+def with_wand(master):
+    """Sa main gauche (il était gaucher) levée avec une baguette, dessinée sur le portrait fourni."""
+    img = master.copy()
+    d = ImageDraw.Draw(img)
+    ink = (15, 14, 28, 255)
+    # manche et revers
+    d.polygon([(77, 91), (80, 83), (83, 78), (93, 79), (96, 83), (99, 91)], fill=(68, 82, 65, 255), outline=ink)
+    d.polygon([(80, 90), (82, 84), (85, 81), (84, 91)], fill=(46, 59, 48, 255))
+    d.line([(91, 83), (94, 87), (95, 90)], fill=(93, 107, 88, 255), width=2)
+    d.polygon([(82, 79), (84, 76), (93, 77), (95, 81)], fill=(86, 44, 36, 255), outline=ink)
+    d.line([(84, 79), (93, 80)], fill=(232, 178, 82, 255))
+    # baguette : contour, bois, reflet, bague d'or
+    butt, tip = (87, 74), (103, 37)
+    d.line([butt, tip], fill=ink, width=4)
+    d.line([butt, tip], fill=(132, 86, 46, 255), width=2)
+    d.line([(90, 66), (102, 39)], fill=(190, 138, 78, 255))
+    d.rectangle([92, 59, 94, 60], fill=(232, 178, 82, 255))
+    # poing refermé sur la baguette
+    colors = {"o": ink, "L": (232, 182, 146, 255), "M": (206, 148, 114, 255), "S": (156, 102, 80, 255)}
+    for row, line in enumerate(HAND):
+        for col, key in enumerate(line):
+            if key in colors:
+                img.putpixel((80 + col, 65 + row), colors[key])
+    # étincelle
+    gold, white = (255, 198, 80, 255), (255, 246, 200, 255)
+    cx, cy = tip
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        for step, color in ((1, white), (2, white), (3, gold), (4, gold), (5, gold)):
+            img.putpixel((cx + dx * step, cy + dy * step), color)
+    for dx, dy in ((0, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+        img.putpixel((cx + dx, cy + dy), white)
+    for x, y, color in ((96, 29, gold), (106, 27, white), (97, 44, white), (106, 46, gold), (101, 22, gold)):
+        img.putpixel((x, y), color)
+    return img
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--portrait", type=Path, help="Une autre image de Léonard")
@@ -150,7 +204,7 @@ def main():
     WEB.mkdir(parents=True, exist_ok=True)
     master = Image.open(args.portrait or PORTRAIT).convert("RGBA")
     emblem = master if args.portrait else medallion(master.crop(FACE_BOX))
-    master.save(WEB / "leonardo.png")
+    (master if args.portrait else with_wand(master)).save(WEB / "leonardo.png")
     room().save(WEB / "atelier.png")
 
     wood = (43, 26, 16, 255)
