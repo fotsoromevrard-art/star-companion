@@ -24,6 +24,18 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # Seul composant hors du registre npm. npm a reçu un refus (403) en le téléchargeant :
+      # on le récupère à part, puis son empreinte est contrôlée avant installation.
+      - name: Récupérer le moteur Node.js pour Android
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p vendor
+          gh release download v1.0.0-beta.10 --repo hampoelz/Capacitor-NodeJS \
+            --pattern capacitor-nodejs.tgz --dir vendor \
+          || curl -fL --retry 5 --retry-all-errors --retry-delay 15 -o vendor/capacitor-nodejs.tgz \
+            https://github.com/hampoelz/capacitor-nodejs/releases/download/v1.0.0-beta.10/capacitor-nodejs.tgz
+          node scripts/leonardo/use-local-node-plugin.mjs
       - run: npm ci
       - run: npm run db:generate
       - run: npm run version:generate
