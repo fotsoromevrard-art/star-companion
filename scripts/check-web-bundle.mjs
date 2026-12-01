@@ -45,9 +45,14 @@ if (initialJavaScriptBytes > maxInitialJavaScriptBytes) {
 
 // The game screens load up front; the full technical settings stay behind a lazy chunk.
 const requiredPageChunks = ["src/leonardo/AdvancedSettings.tsx"];
-const entryDynamicImports = new Set(manifest[entryKey].dynamicImports ?? []);
-const missingPageChunks = requiredPageChunks.filter((key) => !entryDynamicImports.has(key));
+// Vite may key a lazy chunk by its generated name rather than by its source path.
+const isLazyChunkOf = (key, page) =>
+  !staticEntries.has(key) && (key === page || manifest[key]?.name === path.basename(page, ".tsx"));
+const missingPageChunks = requiredPageChunks.filter(
+  (page) => !Object.keys(manifest).some((key) => isLazyChunkOf(key, page))
+);
 if (missingPageChunks.length > 0) {
+  console.error(JSON.stringify(manifest, null, 2));
   throw new Error(
     `Web bundle check failed: page chunks are not lazy-loaded: ${missingPageChunks.join(", ")}.`
   );
