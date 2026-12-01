@@ -45,7 +45,7 @@
 .leo-scene { position: relative; width: 100%; height: clamp(190px, 36vh, 330px); overflow: hidden; background: var(--wood-900); flex: none; }
 .leo-scene img { image-rendering: pixelated; user-select: none; -webkit-user-drag: none; }
 .leo-room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-.leo-master { position: absolute; bottom: 0; left: 50%; height: 88%; max-width: 100%; object-fit: contain; transform: translateX(-50%); animation: leo-breathe 4.2s steps(2, jump-none) infinite; }
+.leo-master { position: absolute; bottom: 0; left: 50%; height: 88%; max-width: 100%; object-fit: contain; object-position: center bottom; transform: translateX(-50%); animation: leo-breathe 4.2s steps(2, jump-none) infinite; }
 .leo-master.is-thinking { animation-duration: 1.4s; }
 .leo-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 82% 68%, rgba(255, 184, 82, 0.34), transparent 34%), linear-gradient(transparent 55%, rgba(20, 10, 4, 0.35)); animation: leo-flicker 3.3s steps(6) infinite; }
 .leo-scene-large { height: auto; flex: 1; min-height: 200px; }

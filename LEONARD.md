@@ -47,14 +47,16 @@ code : cela la masque, sans la protéger contre quelqu'un qui a accès aux donn�
 Utiliser une clé dédiée avec un plafond de dépense. Pour distribuer le jeu sans demander de clé aux
 joueurs, il faudrait un serveur intermédiaire qui garde la vôtre (non fourni ici).
 
-## 3. Mettre votre image de Léonard
+## 3. Changer l'image de Léonard
 
-L'image actuelle est provisoire.
+Le jeu utilise votre portrait, détouré (fond bleu retiré, épaule gauche prolongée de quelques pixels) :
+`scripts/leonardo/portrait.png`.
 
-- **Dans le jeu seulement :** remplacer `apps/web/public/leonardo/leonardo.png` (PNG à fond transparent,
-  proportions proches de 96 × 112).
+- **Dans le jeu seulement :** remplacer `apps/web/public/leonardo/leonardo.png` (PNG à fond
+  transparent, buste cadré au ras du bas de l'image).
 - **Jeu, icône et écran de démarrage :**
   `python3 scripts/leonardo/generate-art.py --portrait mon_leonard.png` (nécessite Pillow).
+  Sans option, la commande repart de `portrait.png`.
 
 ## 4. Modifier le jeu
 
@@ -100,5 +102,5 @@ Dépendances : les licences déclarées dans les fichiers `package-lock.json` so
 BSD, Apache-2.0, BlueOak, 0BSD, Python-2.0, Unlicense, CC0, WTFPL, et MPL-2.0 ou Apache-2.0 au choix).
 Les bibliothèques Android téléchargées par Gradle et le Node.js embarqué n'ont pas été vérifiés un par un.
 
-Les images du jeu sont générées par `scripts/leonardo/generate-art.py`. Si vous les remplacez, assurez-vous
-d'avoir le droit d'utiliser vos images.
+Le décor est dessiné par `scripts/leonardo/generate-art.py` ; le portrait est l'image que vous avez fournie.
+Assurez-vous d'avoir le droit de la diffuser.

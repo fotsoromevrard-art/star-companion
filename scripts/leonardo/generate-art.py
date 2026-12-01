@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Images pixel art provisoires du jeu (décor, portrait, icônes Android).
+"""Images du jeu : décor pixel art, portrait, icônes et écrans de démarrage Android.
 
 Usage : python3 scripts/leonardo/generate-art.py [--portrait mon_image.png]
-Sans option, un portrait original est dessiné. Avec --portrait, votre image (PNG à fond
-transparent de préférence) devient le portrait, l'icône et l'écran de démarrage.
+Sans option, le portrait du jeu (scripts/leonardo/portrait.png) est utilisé. Avec --portrait,
+une autre image (PNG à fond transparent) devient le portrait, l'icône et l'écran de démarrage.
 Nécessite Pillow.
 """
 import argparse
@@ -17,92 +17,9 @@ WEB = ROOT / "apps/web/public/leonardo"
 RES = ROOT / "android/app/src/main/res"
 random.seed(1452)
 
-OUT = (33, 19, 12, 255)
-
-
-def outline(img):
-    """Contour sombre d'un pixel autour de la silhouette."""
-    alpha = img.getchannel("A").load()
-    w, h = img.size
-    result = img.copy()
-    px = result.load()
-    for y in range(h):
-        for x in range(w):
-            if alpha[x, y]:
-                continue
-            if any(0 <= x + dx < w and 0 <= y + dy < h and alpha[x + dx, y + dy] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                px[x, y] = OUT
-    return result
-
-
-def portrait():
-    img = Image.new("RGBA", (96, 112), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    robe, robe_dark, robe_light = (96, 40, 33), (68, 27, 24), (132, 62, 42)
-    hair, hair_mid, hair_dark = (226, 220, 205), (190, 182, 166), (143, 134, 122)
-    skin, skin_light, skin_dark = (214, 160, 118), (236, 188, 140), (170, 112, 82)
-    cap, cap_dark, cap_light = (88, 53, 36), (60, 35, 25), (124, 80, 48)
-
-    # robe et épaules
-    d.polygon([(3, 111), (7, 90), (17, 76), (32, 68), (64, 68), (79, 76), (89, 90), (93, 111)], fill=robe)
-    d.polygon([(3, 111), (7, 90), (17, 76), (28, 71), (22, 90), (21, 111)], fill=robe_dark)
-    d.polygon([(70, 72), (79, 76), (89, 90), (93, 111), (82, 111), (79, 90)], fill=robe_light)
-    for x0, x1 in ((28, 25), (68, 72)):
-        d.line([(x0, 86), (x1, 111)], fill=robe_dark, width=2)
-
-    # chevelure longue
-    d.polygon([(27, 26), (35, 17), (62, 17), (70, 27), (74, 45), (72, 58), (79, 72), (73, 80), (66, 74), (30, 74), (22, 81), (17, 71), (24, 58), (22, 44)], fill=hair_mid)
-    for pts in ([(27, 34), (24, 48), (27, 58), (21, 70), (22, 76)], [(31, 40), (29, 52), (32, 62), (27, 72)]):
-        d.line(pts, fill=hair_dark, width=2)
-    for pts in ([(69, 33), (72, 47), (68, 58), (75, 70), (73, 76)], [(66, 42), (67, 54), (64, 62), (69, 71)]):
-        d.line(pts, fill=hair, width=2)
-
-    # visage
-    d.polygon([(34, 28), (39, 22), (57, 22), (62, 28), (63, 48), (57, 58), (39, 58), (33, 48)], fill=skin)
-    d.polygon([(34, 28), (38, 25), (37, 46), (40, 57), (33, 48)], fill=skin_dark)
-    d.polygon([(55, 33), (61, 36), (61, 48), (57, 52), (55, 45)], fill=skin_light)
-    d.line([(40, 29), (56, 29)], fill=skin_dark)
-    d.line([(43, 26), (53, 26)], fill=skin_dark)
-
-    # sourcils et regard
-    d.line([(37, 36), (40, 34), (45, 35)], fill=hair, width=2)
-    d.line([(51, 35), (56, 34), (59, 36)], fill=hair, width=2)
-    for x in (39, 52):
-        d.rectangle([x, 38, x + 5, 40], fill=(240, 226, 204))
-        d.rectangle([x + 2, 38, x + 4, 40], fill=(78, 70, 52))
-        d.point((x + 3, 38), fill=(255, 250, 235))
-        d.line([(x - 1, 37), (x + 5, 37)], fill=(92, 56, 42))
-        d.line([(x, 42), (x + 4, 42)], fill=skin_dark)
-
-    # nez
-    d.polygon([(47, 37), (50, 37), (52, 49), (45, 49)], fill=skin_light)
-    d.line([(47, 38), (45, 47), (44, 49), (47, 50), (51, 49)], fill=skin_dark)
-
-    # barbe et moustache
-    d.polygon([(34, 46), (40, 51), (56, 51), (62, 45), (66, 58), (63, 70), (66, 77), (57, 80), (59, 89), (50, 87), (48, 96), (43, 88), (35, 90), (37, 80), (29, 77), (32, 67), (30, 58)], fill=hair)
-    for pts in ([(37, 58), (34, 68), (37, 76)], [(43, 62), (41, 76), (44, 85)], [(40, 80), (38, 87)]):
-        d.line(pts, fill=hair_dark)
-    for pts in ([(48, 63), (49, 75), (47, 93)], [(55, 60), (58, 70), (55, 79), (57, 86)], [(60, 56), (63, 66), (60, 74)]):
-        d.line(pts, fill=hair_mid)
-    d.polygon([(48, 50), (40, 52), (35, 59), (42, 57), (48, 55), (54, 57), (61, 58), (56, 52)], fill=(244, 239, 226))
-    d.line([(37, 59), (43, 56), (48, 54), (53, 56), (59, 59)], fill=hair_dark)
-    d.line([(44, 58), (52, 58)], fill=(150, 78, 66), width=1)
-
-    # bonnet souple
-    d.polygon([(25, 25), (28, 14), (39, 6), (57, 5), (71, 11), (76, 21), (69, 27), (62, 23), (34, 23), (29, 29)], fill=cap)
-    d.polygon([(25, 25), (28, 14), (39, 6), (36, 14), (32, 22), (29, 29)], fill=cap_dark)
-    d.line([(44, 8), (57, 7), (69, 12), (73, 19)], fill=cap_light, width=2)
-    d.line([(33, 23), (63, 23)], fill=cap_dark, width=3)
-    d.polygon([(66, 12), (80, 3), (77, 9), (70, 15)], fill=(205, 177, 112))
-
-    # main tenant une plume
-    d.line([(76, 100), (88, 74)], fill=(236, 230, 214), width=2)
-    d.polygon([(85, 80), (93, 66), (86, 70)], fill=(236, 230, 214))
-    d.polygon([(66, 97), (73, 94), (80, 97), (80, 103), (73, 106), (66, 103)], fill=skin)
-    for y in (98, 101):
-        d.line([(72, y), (79, y)], fill=skin_dark)
-    d.polygon([(55, 99), (66, 95), (66, 105), (56, 111), (50, 111)], fill=robe_light)
-    return outline(img)
+PORTRAIT = Path(__file__).resolve().parent / "portrait.png"
+# Visage du portrait fourni, repris en médaillon pour l'icône et le démarrage.
+FACE_BOX = (16, 0, 86, 70)
 
 
 def room():
@@ -210,27 +127,44 @@ def square(master, size, scale, background=None):
     return canvas
 
 
+def medallion(face):
+    """Visage dans un disque ambré cerclé d'or, à la résolution native du portrait."""
+    size = face.width
+    disc = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(disc).ellipse([0, 0, size - 1, size - 1], fill=(138, 90, 48, 255))
+    disc.alpha_composite(face)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, size - 1, size - 1], fill=255)
+    result = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    result.paste(disc, (0, 0), mask)
+    d = ImageDraw.Draw(result)
+    d.ellipse([0, 0, size - 1, size - 1], outline=(33, 19, 12, 255))
+    d.ellipse([1, 1, size - 2, size - 2], outline=(232, 178, 82, 255), width=2)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--portrait", type=Path, help="Votre image de Léonard")
+    parser.add_argument("--portrait", type=Path, help="Une autre image de Léonard")
     args = parser.parse_args()
     WEB.mkdir(parents=True, exist_ok=True)
-    master = Image.open(args.portrait).convert("RGBA") if args.portrait else portrait()
+    master = Image.open(args.portrait or PORTRAIT).convert("RGBA")
+    emblem = master if args.portrait else medallion(master.crop(FACE_BOX))
     master.save(WEB / "leonardo.png")
     room().save(WEB / "atelier.png")
 
     wood = (43, 26, 16, 255)
-    square(master, 512, 0.9, wood).save(WEB / "icon.png")
+    square(emblem, 512, 0.9, wood).save(WEB / "icon.png")
     for density, launcher, foreground in (("mdpi", 48, 108), ("hdpi", 72, 162), ("xhdpi", 96, 216), ("xxhdpi", 144, 324), ("xxxhdpi", 192, 432)):
         folder = RES / f"mipmap-{density}"
-        square(master, launcher, 0.92, wood).save(folder / "ic_launcher.png")
-        square(master, launcher, 0.82, wood).save(folder / "ic_launcher_round.png")
-        square(master, foreground, 0.62).save(folder / "ic_launcher_foreground.png")
+        square(emblem, launcher, 0.92, wood).save(folder / "ic_launcher.png")
+        square(emblem, launcher, 0.82, wood).save(folder / "ic_launcher_round.png")
+        square(emblem, foreground, 0.62).save(folder / "ic_launcher_foreground.png")
     for splash in RES.glob("drawable*/splash.png"):
         with Image.open(splash) as old:
             size = old.size
         canvas = Image.new("RGBA", size, (27, 16, 10, 255))
-        art = square(master, round(min(size) * 0.55), 1)
+        art = square(emblem, round(min(size) * 0.55), 1)
         canvas.alpha_composite(art, ((size[0] - art.width) // 2, (size[1] - art.height) // 2))
         canvas.convert("RGB").save(splash)
 
