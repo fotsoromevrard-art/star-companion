@@ -53,6 +53,11 @@ describe("progression par la curiosité", () => {
     ];
     for (const [question, id] of cases) assert.ok(opened([ask(question)]).includes(id), `${id} : ${question}`);
   });
+  it("répond sur la magie avec le texte du créateur, sans doublon", () => {
+    assert.equal(matchAnswer("Crois-tu à la magie ?")?.id, "magie");
+    assert.match(matchAnswer("La magie existe-t-elle ?")?.answer ?? "", /je crois en la magie/);
+    assert.ok(opened([ask("Crois-tu à la magie ?")]).includes("s-magie"));
+  });
   it("lie une découverte à la question qui l'a provoquée", () => {
     const messages = [ask("Raconte ton enfance à Vinci"), ask("Quel est ton premier souvenir ?")];
     const found = analyseCuriosity(messages).discoveries.find((item) => item.treasureId === "milan-berceau");

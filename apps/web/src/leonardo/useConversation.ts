@@ -16,7 +16,7 @@ const upsert = (list: MessageDTO[], message: MessageDTO) =>
 
 /** La réponse prête, suivie de la page du carnet quand la question ouvre un trésor. */
 const withTreasures = (scripted: { id: string; answer: string } | null, treasures: Treasure[]) => {
-  const pages = treasures.filter((treasure) => !(treasure.id === "baguette" && scripted?.id === "baguette")).slice(0, 2).map((treasure) => treasure.page);
+  const pages = treasures.filter((treasure) => !(scripted?.answer.includes(treasure.page) || (treasure.id === "baguette" && scripted?.id === "baguette"))).slice(0, 2).map((treasure) => treasure.page);
   if (!pages.length) return scripted?.answer ?? fallbackAnswer();
   return [scripted?.answer, ...pages].filter(Boolean).join("\n\n");
 };
