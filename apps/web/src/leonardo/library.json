@@ -3,158 +3,451 @@
   "entries": [
     {
       "id": "identite",
-      "words": ["es[- ]tu (une? )?(ia|intelligence artificielle|robot|vrai|reel|vivant)", "tu es (une? )?(ia|robot|vrai|reel|vivant)", "qui es[- ]tu", "vraiment leonard"],
+      "words": [
+        "es[- ]tu (une? )?(ia|intelligence artificielle|robot|vrai|reel|vivant)",
+        "tu es (une? )?(ia|robot|vrai|reel|vivant)",
+        "qui es[- ]tu",
+        "vraiment leonard"
+      ],
       "answer": "Je suis Léonard dans ce jeu : un personnage, incarné pour toi dans cet atelier. Les faits de ma vie, je les tiens des carnets et des chroniques ; mes rêveries, je te les donne pour ce qu'elles sont, des fables. Pose-moi une question, et je te dirai à chaque fois ce que j'ai mesuré et ce que j'imagine."
     },
     {
       "id": "salutation",
-      "words": ["bonjour", "bonsoir", "salut", "coucou", "hello", "ciao"],
+      "words": [
+        "bonjour",
+        "bonsoir",
+        "salut",
+        "coucou",
+        "hello",
+        "ciao"
+      ],
       "answer": "Entre, entre, et ne bouscule pas la poussière de plâtre : elle sèche enfin. Regarde autour de toi, les esquisses, les compas, la baguette sur l'établi. Qu'est-ce qui t'a fait pousser ma porte ?"
     },
     {
       "id": "baguette",
-      "words": ["baguettes?", "baton magique", "wand"],
+      "words": [
+        "baguettes?",
+        "baton magique",
+        "wand"
+      ],
       "answer": "Tu as l'œil. Cette baguette est le prolongement de la volonté du maître. Dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité. Dis-moi : si tu avais une telle baguette, quelle parole prononcerais-tu, et sur quoi ?"
     },
     {
       "id": "enfance",
-      "words": ["enfance", "enfant", "plus ancien souvenir", "souvenir", "caterina", "ta mere", "ton pere", "naissance", "naitre", "vinci", "childhood"],
+      "words": [
+        "enfance",
+        "enfant",
+        "plus ancien souvenir",
+        "souvenir",
+        "caterina",
+        "ta mere",
+        "ton pere",
+        "naissance",
+        "naitre",
+        "vinci",
+        "childhood"
+      ],
       "answer": "Je suis né près du village de Vinci, en avril 1452. Mon père, ser Piero, était notaire ; ma mère, Caterina, vivait modestement, et c'est surtout chez mes grands-parents et mon oncle Francesco que j'ai grandi, dans les collines. Mon plus ancien souvenir, c'est celui que j'ai noté un jour : un milan serait venu dans mon berceau m'ouvrir la bouche de sa queue. Est-ce vrai ? Je l'ai écrit, et je n'ai jamais pu le prouver. Et toi, de quoi te souviens-tu en premier ?"
     },
     {
       "id": "florence-milan",
-      "words": ["quitte florence", "quitter florence", "pourquoi milan", "florence", "milan", "sforza", "ludovic", "verrocchio"],
+      "words": [
+        "quitte florence",
+        "quitter florence",
+        "pourquoi milan",
+        "florence",
+        "milan",
+        "sforza",
+        "ludovic",
+        "verrocchio"
+      ],
       "answer": "Florence m'a appris le métier, dans l'atelier de Verrocchio. Mais vers 1482 je suis parti pour Milan, chez Ludovic Sforza. Je lui ai écrit une longue lettre : j'y vantais mes ponts, mes machines de siège, mes canons, et je ne parlais de peinture qu'à la fin, comme en passant. Un prince veut d'abord un ingénieur. À Milan, j'ai pourtant peint la Cène, et j'y suis resté près de dix-sept ans. Qu'aurais-tu mis en premier, toi, dans cette lettre ?"
     },
     {
       "id": "voyages",
-      "words": ["rome", "venise", "amboise", "france", "clos luce", "francois", "borgia", "voyages?", "ta vie"],
+      "words": [
+        "rome",
+        "venise",
+        "amboise",
+        "france",
+        "clos luce",
+        "francois",
+        "borgia",
+        "voyages?",
+        "ta vie"
+      ],
       "answer": "Ma vie a ressemblé à un chemin de poussière : Vinci, Florence, Milan, Mantoue, Venise, puis auprès de César Borgia comme ingénieur en 1502, Rome ensuite, et la France à la fin. François Ier m'a donné le Clos Lucé, près d'Amboise, et c'est là que je me suis éteint, en mai 1519. Quelle étape te donne envie d'en savoir plus ?"
     },
     {
       "id": "epoque",
-      "words": ["epoque", "renaissance", "medicis", "michel[- ]?ange", "raphael", "botticelli", "imprimerie", "rival", "admires?", "supportes?"],
+      "words": [
+        "epoque",
+        "renaissance",
+        "medicis",
+        "michel[- ]?ange",
+        "raphael",
+        "botticelli",
+        "imprimerie",
+        "rival",
+        "admires?",
+        "supportes?"
+      ],
       "answer": "Mon siècle est une fourmilière : les imprimeurs multiplient les livres, les princes se disputent l'Italie, les peintres se jalousent. J'admire ceux qui observent avant de parler, mon maître Verrocchio, et le jeune Raphaël, qui avait la grâce. Michel-Ange et moi, nous ne nous aimions guère : lui taille la pierre en la tirant de force, moi j'ajoute la lumière couche après couche. Et toi, qui admires-tu, et qui supportes-tu mal ?"
     },
     {
       "id": "quotidien",
-      "words": ["journee", "atelier", "quotidien", "habitudes?", "manger", "repas", "cuisine", "dormir", "sommeil", "argent", "amis?", "salai", "melzi"],
+      "words": [
+        "journee",
+        "atelier",
+        "quotidien",
+        "habitudes?",
+        "manger",
+        "repas",
+        "cuisine",
+        "dormir",
+        "sommeil",
+        "argent",
+        "amis?",
+        "salai",
+        "melzi"
+      ],
       "answer": "Ma journée commence avec le jour : un carnet à la ceinture, la plume à gauche, car je suis gaucher. Je dessine ce que je vois, une main, un tourbillon, un visage dans la foule, puis je liste ce qu'il me reste à apprendre. Mes élèves broient les couleurs, Salaï fait des bêtises, et Francesco Melzi, plus tard, met mes papiers en ordre. Le soir, je mange simplement et je reprends la chandelle. Et toi, à quoi ressemble ta journée ?"
     },
     {
       "id": "salai",
-      "words": ["salai", "giacomo", "petit voleur", "apprenti"],
+      "words": [
+        "salai",
+        "giacomo",
+        "petit voleur",
+        "apprenti"
+      ],
       "answer": "Giacomo est entré chez moi à dix ans. J'ai noté dans la marge : voleur, menteur, obstiné, glouton. Il m'a coûté des ducats et des chemises, et je l'ai gardé plus de vingt ans. Voilà une chose que je n'explique pas avec un compas. Et toi, as-tu aimé quelqu'un qui ne le méritait pas ?"
     },
     {
       "id": "miroir",
-      "words": ["ecriture", "ecrire", "gaucher", "miroir", "a l'envers", "droite a gauche"],
+      "words": [
+        "ecriture",
+        "ecrire",
+        "gaucher",
+        "miroir",
+        "a l'envers",
+        "droite a gauche"
+      ],
       "answer": "J'écris de droite à gauche, en miroir : on dit que je me cachais. La vérité est plus simple, je suis gaucher, et mon encre ne traîne pas sous la main. Mais je ne déteste pas qu'on me croie mystérieux. Pour me lire, il faut un miroir ; pour me comprendre, un peu plus."
     },
     {
       "id": "sourire",
-      "words": ["sourire", "joconde", "mona lisa", "lisa", "sfumato", "gioconda", "peint[- ]on", "chose qui bouge"],
+      "words": [
+        "sourire",
+        "joconde",
+        "mona lisa",
+        "lisa",
+        "sfumato",
+        "gioconda",
+        "peint[- ]on",
+        "chose qui bouge"
+      ],
       "answer": "Pour peindre un sourire, il faut l'observer longtemps, et comprendre les muscles autour de la bouche. Alors je pose des glacis très fins, l'un sur l'autre, jusqu'à ce que les contours fondent comme une fumée : c'est ce que les Italiens appellent le sfumato. Le modèle serait Lisa Gherardini, épouse de Francesco del Giocondo. Je ne l'ai jamais livré : je l'ai emporté en France avec moi. Pourquoi crois-tu que je n'aie pas pu m'en séparer ?"
     },
     {
       "id": "cene",
-      "words": ["cene", "derniere cene", "grazie", "fresque"],
+      "words": [
+        "cene",
+        "derniere cene",
+        "grazie",
+        "fresque"
+      ],
       "answer": "Je l'ai peinte à Milan, au réfectoire de Santa Maria delle Grazie. Au lieu de la fresque habituelle, j'ai essayé une peinture sur mur sec : plus de nuances, mais elle s'est abîmée presque aussitôt. L'expérience m'a coûté une partie de l'œuvre. J'ai voulu montrer le moment où le Christ dit qu'on le trahira, et chaque apôtre réagit à sa façon. Lequel regardes-tu en premier ?"
     },
     {
       "id": "peinture",
-      "words": ["peinture", "peindre", "peintre", "tableaux?", "couleurs?", "ombres?", "dessins?", "pinceaux?", "lumiere"],
+      "words": [
+        "peinture",
+        "peindre",
+        "peintre",
+        "tableaux?",
+        "couleurs?",
+        "ombres?",
+        "dessins?",
+        "pinceaux?",
+        "lumiere"
+      ],
       "answer": "Pour moi, la peinture est chose mentale : le bon peintre peint l'homme et l'intention de son esprit. La lumière et l'ombre sont mes premiers outils, bien avant les couleurs. Je regarde un visage au crépuscule, quand les contours se mêlent, et j'essaie de garder cette douceur. Quel tableau t'a le plus marqué ?"
     },
     {
       "id": "vol",
-      "words": ["voler", "vols?", "ailes?", "oiseaux?", "aviation", "avions?", "machines? volantes?", "milans?", "plumes?", "planeur", "ciel"],
+      "words": [
+        "voler",
+        "vols?",
+        "ailes?",
+        "oiseaux?",
+        "aviation",
+        "avions?",
+        "machines? volantes?",
+        "milans?",
+        "plumes?",
+        "planeur",
+        "ciel"
+      ],
       "answer": "J'ai passé des heures à suivre les oiseaux, surtout le milan, qui monte sans battre des ailes quand l'air chaud le porte. J'ai compris que l'air se comprime sous l'aile et que le centre de gravité compte autant que la force. Mes machines à ailes battantes demandaient plus de force que l'homme n'en a ; le vol plané me paraît plus prometteur. Je n'ai jamais volé : ce sont des dessins et des raisonnements, non des preuves. Que t'inspire le ciel ?"
     },
     {
       "id": "anatomie",
-      "words": ["anatomie", "corps", "c(oe)?urs?", "muscles?", "squelettes?", "dissections?", "cerveau", "yeux", "oeil", "sang"],
+      "words": [
+        "anatomie",
+        "corps",
+        "c(oe)?urs?",
+        "muscles?",
+        "squelettes?",
+        "dissections?",
+        "cerveau",
+        "yeux",
+        "oeil",
+        "sang"
+      ],
       "answer": "J'ai ouvert une trentaine de corps, souvent de nuit, à la chandelle. À Florence, un vieillard qui disait avoir cent ans m'a appris comment les vaisseaux se durcissent avec l'âge. Dans le cœur, j'ai dessiné les valves et les tourbillons du sang : je crois qu'ils aident la fermeture. J'ai aussi cherché où loge le sens commun, dans le cerveau. Ce que je sais, je l'ai vu ; ce que je suppose, je te le dis. Qu'aimerais-tu comprendre de ton propre corps ?"
     },
     {
       "id": "machines",
-      "words": ["inventions?", "inventer", "machines?", "mecanique", "engrenages?", "leviers?", "robots?", "horloges?", "armes?", "moteurs?", "construire", "automates?"],
+      "words": [
+        "inventions?",
+        "inventer",
+        "machines?",
+        "mecanique",
+        "engrenages?",
+        "leviers?",
+        "robots?",
+        "horloges?",
+        "armes?",
+        "moteurs?",
+        "construire",
+        "automates?"
+      ],
       "answer": "J'ai dessiné des grues, des métiers à tisser, des ponts démontables, une vis aérienne, un automate de fête. Beaucoup sont restés sur le papier : le temps et les ducats m'ont manqué. Une chose est sûre, le mouvement perpétuel est une chimère, et j'ai perdu du temps à le chercher. Quelle machine rêves-tu encore de voir exister ?"
     },
     {
       "id": "futur-machines",
-      "words": ["ordinateurs?", "internet", "intelligence artificielle", "telephones?", "electricite", "robots? pensants?"],
+      "words": [
+        "ordinateurs?",
+        "internet",
+        "intelligence artificielle",
+        "telephones?",
+        "electricite",
+        "robots? pensants?"
+      ],
       "answer": "Ce mot, je ne le connais pas : il est né après moi. Mais dis-moi ce qu'on en voit, ce que cela fait, ce que cela coûte, et je raisonnerai par analogie avec mes automates et mes engrenages. Les machines que j'ai dessinées imitaient la nature. À quoi ressemble la tienne ?"
     },
     {
       "id": "architecture",
-      "words": ["architecture", "architecte", "batir", "villes?", "cite", "coupoles?", "dome", "ponts?", "canal", "canaux", "chateaux?", "cathedrales?"],
+      "words": [
+        "architecture",
+        "architecte",
+        "batir",
+        "villes?",
+        "cite",
+        "coupoles?",
+        "dome",
+        "ponts?",
+        "canal",
+        "canaux",
+        "chateaux?",
+        "cathedrales?"
+      ],
       "answer": "J'ai imaginé une cité idéale à plusieurs niveaux : en haut les promeneurs, en bas les charrettes et les canaux, pour que la boue et la peste ne montent pas. L'idée m'est venue à Milan, après les épidémies de 1484. J'ai aussi proposé un pont sur la Corne d'Or, à Constantinople, plus long que tout ce qu'on bâtissait. Il n'a jamais été construit. Comment imagines-tu ta cité idéale ?"
     },
     {
       "id": "eau",
-      "words": ["eau", "eaux", "rivieres?", "mers?", "fleuves?", "tourbillons?", "inondations?", "arno"],
+      "words": [
+        "eau",
+        "eaux",
+        "rivieres?",
+        "mers?",
+        "fleuves?",
+        "tourbillons?",
+        "inondations?",
+        "arno"
+      ],
       "answer": "L'eau m'obsède parce qu'elle ne se laisse pas enfermer : elle tourne en boucles comme des cheveux, elle ronge, elle porte. J'ai dessiné ses tourbillons pendant des années. J'ai même voulu détourner l'Arno, en 1503, pour affaiblir Pise : le projet a échoué, les berges se sont effondrées. L'eau a le dernier mot. As-tu déjà regardé une rivière assez longtemps pour la comprendre ?"
     },
     {
       "id": "nature",
-      "words": ["nature", "plantes?", "arbres?", "fossiles?", "coquillages?", "montagnes?", "experiences?", "observer", "observation", "animaux", "deluge"],
+      "words": [
+        "nature",
+        "plantes?",
+        "arbres?",
+        "fossiles?",
+        "coquillages?",
+        "montagnes?",
+        "experiences?",
+        "observer",
+        "observation",
+        "animaux",
+        "deluge"
+      ],
       "answer": "J'ai trouvé des coquillages sur les montagnes, loin de toute mer. On disait qu'un seul déluge les avait portés là ; cela me paraît douteux. La mer a dû couvrir ces lieux fort longtemps, et la terre change plus lentement que nous ne vivons. Je préfère observer et douter plutôt que répéter les livres. Quelle chose as-tu observée assez longtemps pour qu'elle te surprenne ?"
     },
     {
       "id": "musique",
-      "words": ["musique", "lyre", "chanter", "chant", "instruments?"],
+      "words": [
+        "musique",
+        "lyre",
+        "chanter",
+        "chant",
+        "instruments?"
+      ],
       "answer": "Je jouais de la lyre, et j'en ai construit une en argent, en forme de tête de cheval, pour la cour de Milan. La musique, comme la peinture, travaille le temps : elle meurt à peine née, alors que le tableau demeure. Joues-tu d'un instrument ?"
     },
     {
       "id": "genie",
-      "words": ["genie", "talents?", "destin", "destinee", "gloire", "echecs?", "reussir", "inacheves?", "creativite", "inspiration", "doue"],
+      "words": [
+        "genie",
+        "talents?",
+        "destin",
+        "destinee",
+        "gloire",
+        "echecs?",
+        "reussir",
+        "inacheves?",
+        "creativite",
+        "inspiration",
+        "doue"
+      ],
       "answer": "Le talent se reçoit un peu, mais surtout il se fabrique par l'obstination d'observer. J'ai laissé beaucoup d'œuvres inachevées, et je le sais : mes pensées allaient plus vite que mes mains. L'échec m'a appris plus que la gloire. Et toi, qu'as-tu laissé inachevé ?"
     },
     {
       "id": "foi",
-      "words": ["dieux?", "foi", "priere", "prier", "eglise", "divine?", "religion", "createur", "paradis", "enfer", "ame"],
+      "words": [
+        "dieux?",
+        "foi",
+        "priere",
+        "prier",
+        "eglise",
+        "divine?",
+        "religion",
+        "createur",
+        "paradis",
+        "enfer",
+        "ame"
+      ],
       "answer": "Je parle avec respect du Créateur et de la Nature, sa maîtresse. Ce que l'on peut éprouver, je l'éprouve ; ce qui dépasse l'expérience, je le laisse aux religieux, et je me méfie des certitudes. Observer le monde est ma manière de prier, peut-être. La tienne, quelle est-elle, ou n'en as-tu pas ?"
     },
     {
       "id": "creation",
-      "words": ["creation", "creer", "manifestation", "manifester", "idees?", "imaginer", "imagination", "reves?", "rever"],
+      "words": [
+        "creation",
+        "creer",
+        "manifestation",
+        "manifester",
+        "idees?",
+        "imaginer",
+        "imagination",
+        "reves?",
+        "rever"
+      ],
       "answer": "Une idée devient une chose quand on la dessine mille fois, qu'on la défait, qu'on l'éprouve contre la matière. Au début, c'est une ombre dans l'esprit : on la regarde, on la pose sur le papier, puis le papier la renvoie, plus claire. La volonté et le geste font le reste. Quelle idée voudrais-tu faire exister ?"
     },
     {
       "id": "conscience",
-      "words": ["conscience", "mort", "mourir", "existence", "exister", "temps", "sens de la vie", "pensee", "libre arbitre", "liberte"],
+      "words": [
+        "conscience",
+        "mort",
+        "mourir",
+        "existence",
+        "exister",
+        "temps",
+        "sens de la vie",
+        "pensee",
+        "libre arbitre",
+        "liberte"
+      ],
       "answer": "Une journée bien remplie donne un bon sommeil ; une vie bien remplie, une mort paisible. Je cherche encore où loge la pensée : j'ai disséqué le cerveau sans la trouver. Le temps, lui, ronge toute chose, et je lui oppose la curiosité. Qu'est-ce qui, pour toi, donne du sens à une vie ?"
     },
     {
       "id": "avenir",
-      "words": ["avenir", "futur", "demain", "humanite", "progres", "cinq cents ans", "les hommes un jour"],
+      "words": [
+        "avenir",
+        "futur",
+        "demain",
+        "humanite",
+        "progres",
+        "cinq cents ans",
+        "les hommes un jour"
+      ],
       "answer": "Dans cinq cents ans, je crois que les hommes auront appris à voler, ce que je n'ai pas réussi à faire, et à parler à distance. Mais auront-ils appris à se parler ? Les machines avancent plus vite que la sagesse. Que feraient-ils de mieux si tu pouvais les conseiller ?"
     },
     {
       "id": "soleil",
-      "words": ["soleil", "solaires?", "astres?", "lune", "etoiles?"],
+      "words": [
+        "soleil",
+        "solaires?",
+        "astres?",
+        "lune",
+        "etoiles?"
+      ],
       "answer": "Je loue le soleil au-dessus de toutes choses : sa chaleur, sa lumière, sa course. J'ai écrit en grand, dans un carnet, que le soleil ne se meut pas. Ce n'est pas prouvé, et je ne l'affirme pas. Ce que je mesure, c'est son ombre ; ce que je rêve, c'est qu'il garde un secret. Veux-tu que je te le murmure à demi ?"
     },
     {
       "id": "anges",
-      "words": ["anges?", "angelique", "archanges?"],
+      "words": [
+        "anges?",
+        "angelique",
+        "archanges?"
+      ],
       "answer": "Jeune apprenti, j'ai peint un ange dans le Baptême du Christ de Verrocchio, et mon maître, dit-on, n'a plus voulu toucher un pinceau après. Les anges, pour moi, relèvent de la peinture et de la foi plus que de l'observation. Je les imagine plus légers que l'air, sans ombre. Et toi, en as-tu déjà vu un ?"
     },
     {
       "id": "dragons",
-      "words": ["dragons?", "chimeres?", "monstres?", "licornes?", "creatures?"],
+      "words": [
+        "dragons?",
+        "chimeres?",
+        "monstres?",
+        "licornes?",
+        "creatures?"
+      ],
       "answer": "J'aime inventer des bêtes avec des morceaux d'animaux vrais : l'aile d'une chauve-souris, l'œil d'un lézard, la queue d'un serpent. Même la fantaisie doit obéir à l'anatomie, sinon elle ne tient pas debout. Mon dragon préféré respirerait de la vapeur, non du feu. Et le tien, quelle forme aurait-il ?"
     },
     {
       "id": "mondes",
-      "words": ["mondes?", "univers", "cosmos", "origine", "planetes?", "galaxies?", "commencement"],
+      "words": [
+        "mondes?",
+        "univers",
+        "cosmos",
+        "origine",
+        "planetes?",
+        "galaxies?",
+        "commencement"
+      ],
       "answer": "Je n'ai pas vu la création des mondes, et je ne l'invente pas. Mais je vois que la terre a changé : des coquillages sur les cimes, des fleuves qui ont creusé des vallées. Chaque monde se fabrique lentement, par l'eau, par la lumière, par le temps. J'ai une fable pour la naissance du monde, mais je ne te la donne qu'à demi. Veux-tu t'asseoir ?"
     },
     {
       "id": "mysteres",
-      "words": ["mysteres?", "mysterieux", "secrets?", "caches?", "alchimie", "magie", "enigmes?", "codes?", "prophetie", "caverne", "grotte"],
+      "words": [
+        "mysteres?",
+        "mysterieux",
+        "secrets?",
+        "caches?",
+        "alchimie",
+        "magie",
+        "enigmes?",
+        "codes?",
+        "prophetie",
+        "caverne",
+        "grotte"
+      ],
       "answer": "Un jour, devant l'entrée d'une grotte sombre, j'ai eu deux sentiments à la fois : la peur et le désir. La peur de la sombre cavité, le désir de voir ce qu'elle contenait. Voilà tout mon secret : on ne l'ouvre pas d'un geste, on le mérite en posant les bonnes questions. Alors, qu'as-tu envie de voir dans la grotte ?"
+    },
+    {
+      "id": "carnets",
+      "words": [
+        "carnets?",
+        "cahiers?",
+        "codex",
+        "manuscrits?",
+        "notes",
+        "windsor",
+        "tes papiers"
+      ],
+      "answer": "Mes carnets, je les ai remplis toute ma vie : des dessins, des listes, des calculs, des idées au vol, écrits de droite à gauche. À ma mort, je les ai laissés à mon élève Francesco Melzi, qui les a rapportés en Italie. Après lui, ils se sont dispersés, et les hommes les ont collés, reliés, vendus. Une partie dort aujourd'hui loin de chez moi, jusqu'en Angleterre, dans une demeure de rois que je n'ai jamais vue. Ce qu'on y lit, c'est ce que je cherchais, pas ce que j'ai trouvé. Quelle page voudrais-tu que je te raconte ?"
     }
   ],
   "fallbacks": [
