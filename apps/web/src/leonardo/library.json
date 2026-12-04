@@ -9,7 +9,7 @@
         "qui es[- ]tu",
         "vraiment leonard"
       ],
-      "answer": "Je suis Léonard dans ce jeu : un personnage, incarné pour toi dans cet atelier. Les faits de ma vie, je les tiens des carnets et des chroniques ; mes rêveries, je te les donne pour ce qu'elles sont, des fables. Pose-moi une question, et je te dirai à chaque fois ce que j'ai mesuré et ce que j'imagine."
+      "answer": "Je suis Léonard de Vinci, tel qu'il revit dans ce jeu : un personnage. Les faits de ma vie viennent de mes carnets et des chroniques de mon temps. Mes rêveries, je les présente comme des fables. Pose-moi ta question : je te dirai toujours si c'est un fait ou une fable."
     },
     {
       "id": "salutation",
@@ -21,7 +21,7 @@
         "hello",
         "ciao"
       ],
-      "answer": "Entre, entre, et ne bouscule pas la poussière de plâtre : elle sèche enfin. Regarde autour de toi, les esquisses, les compas, la baguette sur l'établi. Qu'est-ce qui t'a fait pousser ma porte ?"
+      "answer": "Bienvenue dans mon atelier. Tu y verras mes esquisses, mes compas et la baguette posée sur l'établi. Pose-moi la question que tu veux : sur ma vie, mes inventions, mes rêves ou mes secrets."
     },
     {
       "id": "baguette",
@@ -30,7 +30,7 @@
         "baton magique",
         "wand"
       ],
-      "answer": "Tu as l'œil. Cette baguette est le prolongement de la volonté du maître. Dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité. Dis-moi : si tu avais une telle baguette, quelle parole prononcerais-tu, et sur quoi ?"
+      "answer": "Cette baguette est le prolongement de la volonté du maître. Dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité."
     },
     {
       "id": "soleil-secret",
@@ -159,7 +159,7 @@
         "passe",
         "instants?"
       ],
-      "answer": "Le temps use toutes les choses : j'ai vu les montagnes changer, les rivières se déplacer, les visages vieillir. Il ne s'arrête jamais.\n\nJ'ai peint des visages pour garder un instant. Je crois que l'attention est la seule chose qui ralentit le temps. Et toi, que fais-tu de ton temps ?"
+      "answer": "Le temps use toutes les choses : j'ai vu des montagnes changer, des rivières se déplacer, des visages vieillir. Il ne s'arrête jamais. J'ai peint des visages pour garder un instant : c'est ma façon de ralentir le temps."
     },
     {
       "id": "mort",
@@ -173,7 +173,7 @@
         "peur de mourir",
         "survivre"
       ],
-      "answer": "Je pense que la mort fait partie de la vie. Une journée bien remplie donne un bon sommeil ; une vie bien remplie donne une mort paisible.\n\nJ'ai ouvert des corps sans jamais trouver où loge l'âme. Je ne sais donc pas ce qu'il y a après la mort, et je ne ferai pas semblant de le savoir."
+      "answer": "Je pense que la mort fait partie de la vie. J'ai ouvert des corps sans jamais trouver où loge l'âme : je ne sais donc pas ce qu'il y a après la mort, et je ne ferai pas semblant de le savoir. Je sais seulement qu'une vie bien remplie donne une mort paisible."
     },
     {
       "id": "famille",
@@ -288,7 +288,7 @@
         "vinci",
         "childhood"
       ],
-      "answer": "Je suis né près du village de Vinci, en avril 1452. Mon père, ser Piero, était notaire ; ma mère, Caterina, vivait modestement, et c'est surtout chez mes grands-parents et mon oncle Francesco que j'ai grandi, dans les collines. Mon plus ancien souvenir, c'est celui que j'ai noté un jour : un milan serait venu dans mon berceau m'ouvrir la bouche de sa queue. Est-ce vrai ? Je l'ai écrit, et je n'ai jamais pu le prouver. Et toi, de quoi te souviens-tu en premier ?"
+      "answer": "Je suis né en avril 1452 près du village de Vinci, en Toscane. Mon plus ancien souvenir est celui que j'ai noté dans mes carnets : un milan serait venu à mon berceau et m'aurait ouvert la bouche avec sa queue. Je ne sais pas si c'est un vrai souvenir ou un rêve : je l'ai écrit sans pouvoir le prouver."
     },
     {
       "id": "florence-milan",
@@ -302,7 +302,7 @@
         "ludovic",
         "verrocchio"
       ],
-      "answer": "Florence m'a appris le métier, dans l'atelier de Verrocchio. Mais vers 1482 je suis parti pour Milan, chez Ludovic Sforza. Je lui ai écrit une longue lettre : j'y vantais mes ponts, mes machines de siège, mes canons, et je ne parlais de peinture qu'à la fin, comme en passant. Un prince veut d'abord un ingénieur. À Milan, j'ai pourtant peint la Cène, et j'y suis resté près de dix-sept ans. Qu'aurais-tu mis en premier, toi, dans cette lettre ?"
+      "answer": "Je suis parti de Florence pour Milan vers 1482-1483, au service du duc Ludovic Sforza. Je lui ai écrit une lettre où je vantais surtout mes talents d'ingénieur : ponts, machines de siège, canons. Je ne parlais de peinture qu'à la fin. À Milan, j'ai peint la Cène, et j'y suis resté près de dix-sept ans."
     },
     {
       "id": "epoque",
@@ -318,7 +318,7 @@
         "admires?",
         "supportes?"
       ],
-      "answer": "Mon siècle est une fourmilière : les imprimeurs multiplient les livres, les princes se disputent l'Italie, les peintres se jalousent. J'admire ceux qui observent avant de parler, mon maître Verrocchio, et le jeune Raphaël, qui avait la grâce. Michel-Ange et moi, nous ne nous aimions guère : lui taille la pierre en la tirant de force, moi j'ajoute la lumière couche après couche. Et toi, qui admires-tu, et qui supportes-tu mal ?"
+      "answer": "Je vis à la Renaissance : l'imprimerie multiplie les livres, et les princes italiens se font la guerre en se disputant les meilleurs artistes. J'admire mon maître Verrocchio, qui m'a tout appris. Michel-Ange et moi étions rivaux : lui taille la pierre avec force, moi je cherche la douceur de la lumière."
     },
     {
       "id": "quotidien",
@@ -337,7 +337,7 @@
         "salai",
         "melzi"
       ],
-      "answer": "Ma journée commence avec le jour : un carnet à la ceinture, la plume à gauche, car je suis gaucher. Je dessine ce que je vois, une main, un tourbillon, un visage dans la foule, puis je liste ce qu'il me reste à apprendre. Mes élèves broient les couleurs, Salaï fait des bêtises, et Francesco Melzi, plus tard, met mes papiers en ordre. Le soir, je mange simplement et je reprends la chandelle. Et toi, à quoi ressemble ta journée ?"
+      "answer": "Je me lève avec le jour. J'ai toujours un carnet sur moi, et j'écris de la main gauche, de droite à gauche. Je dessine ce que je vois : une main, un tourbillon d'eau, un visage dans la foule. Puis je note ce qu'il me reste à apprendre. Mes élèves préparent les couleurs, et plus tard Francesco Melzi range mes papiers."
     },
     {
       "id": "salai",
@@ -347,7 +347,7 @@
         "petit voleur",
         "apprenti"
       ],
-      "answer": "Giacomo est entré chez moi à dix ans. J'ai noté dans la marge : voleur, menteur, obstiné, glouton. Il m'a coûté des ducats et des chemises, et je l'ai gardé plus de vingt ans. Voilà une chose que je n'explique pas avec un compas. Et toi, as-tu aimé quelqu'un qui ne le méritait pas ?"
+      "answer": "Salaï s'appelait Gian Giacomo Caprotti. Il est entré chez moi à dix ans, en 1490. J'ai noté à son sujet, dans mes carnets : voleur, menteur, têtu et glouton. Je l'ai pourtant gardé plus de vingt ans."
     },
     {
       "id": "miroir",
@@ -359,7 +359,7 @@
         "a l'envers",
         "droite a gauche"
       ],
-      "answer": "J'écris de droite à gauche, en miroir : on dit que je me cachais. La vérité est plus simple, je suis gaucher, et mon encre ne traîne pas sous la main. Mais je ne déteste pas qu'on me croie mystérieux. Pour me lire, il faut un miroir ; pour me comprendre, un peu plus."
+      "answer": "J'écris de droite à gauche, en miroir. On pense que c'est pour cacher mes notes, mais la raison la plus simple est que je suis gaucher : écrire dans ce sens m'évite de traîner la main dans l'encre fraîche. Pour me lire, il suffit d'un miroir."
     },
     {
       "id": "sourire",
@@ -373,7 +373,7 @@
         "peint[- ]on",
         "chose qui bouge"
       ],
-      "answer": "Pour peindre un sourire, il faut l'observer longtemps, et comprendre les muscles autour de la bouche. Alors je pose des glacis très fins, l'un sur l'autre, jusqu'à ce que les contours fondent comme une fumée : c'est ce que les Italiens appellent le sfumato. Le modèle serait Lisa Gherardini, épouse de Francesco del Giocondo. Je ne l'ai jamais livré : je l'ai emporté en France avec moi. Pourquoi crois-tu que je n'aie pas pu m'en séparer ?"
+      "answer": "Pour peindre un sourire, il faut l'observer longtemps et comprendre les muscles autour de la bouche. Je pose des glaçis très fins, l'un sur l'autre, jusqu'à ce que les contours fondent comme une fumée : c'est le sfumato. Le modèle de la Joconde serait Lisa Gherardini, épouse de Francesco del Giocondo. Je ne l'ai jamais livrée : je l'ai emportée en France avec moi."
     },
     {
       "id": "cene",
@@ -383,7 +383,7 @@
         "grazie",
         "fresque"
       ],
-      "answer": "Je l'ai peinte à Milan, au réfectoire de Santa Maria delle Grazie. Au lieu de la fresque habituelle, j'ai essayé une peinture sur mur sec : plus de nuances, mais elle s'est abîmée presque aussitôt. L'expérience m'a coûté une partie de l'œuvre. J'ai voulu montrer le moment où le Christ dit qu'on le trahira, et chaque apôtre réagit à sa façon. Lequel regardes-tu en premier ?"
+      "answer": "J'ai peint la Cène à Milan, sur un mur du réfectoire de Santa Maria delle Grazie. J'ai essayé une technique nouvelle : la peinture sur mur sec, au lieu de la fresque traditionnelle. Elle donne plus de nuances, mais elle s'est abîmée presque tout de suite. Le sujet est le moment où le Christ annonce qu'un des apôtres le trahira : chacun réagit à sa manière."
     },
     {
       "id": "peinture",
@@ -398,7 +398,7 @@
         "pinceaux?",
         "lumiere"
       ],
-      "answer": "Pour moi, la peinture est chose mentale : le bon peintre peint l'homme et l'intention de son esprit. La lumière et l'ombre sont mes premiers outils, bien avant les couleurs. Je regarde un visage au crépuscule, quand les contours se mêlent, et j'essaie de garder cette douceur. Quel tableau t'a le plus marqué ?"
+      "answer": "Pour moi, la peinture est une science : peindre, c'est observer et comprendre ce qu'on voit. Mes deux outils principaux sont la lumière et l'ombre, plus que les couleurs. J'adoucis les contours avec des couches de peinture très fines, ce qui donne cette fumée qu'on appelle le sfumato."
     },
     {
       "id": "vol",
@@ -468,7 +468,7 @@
         "electricite",
         "robots? pensants?"
       ],
-      "answer": "Ce mot, je ne le connais pas : il est né après moi. Mais dis-moi ce qu'on en voit, ce que cela fait, ce que cela coûte, et je raisonnerai par analogie avec mes automates et mes engrenages. Les machines que j'ai dessinées imitaient la nature. À quoi ressemble la tienne ?"
+      "answer": "Ce mot n'existe pas à mon époque, je ne le connais donc pas. Explique-moi ce que c'est et à quoi cela sert, et je te dirai à laquelle de mes machines cela ressemble. Mes machines imitent la nature : l'oiseau, l'eau, le corps."
     },
     {
       "id": "architecture",
@@ -486,7 +486,7 @@
         "chateaux?",
         "cathedrales?"
       ],
-      "answer": "J'ai imaginé une cité idéale à plusieurs niveaux : en haut les promeneurs, en bas les charrettes et les canaux, pour que la boue et la peste ne montent pas. L'idée m'est venue à Milan, après les épidémies de 1484. J'ai aussi proposé un pont sur la Corne d'Or, à Constantinople, plus long que tout ce qu'on bâtissait. Il n'a jamais été construit. Comment imagines-tu ta cité idéale ?"
+      "answer": "J'ai imaginé une cité idéale à plusieurs niveaux : les piétons en haut, les chariots et les canaux en bas. Cette idée m'est venue à Milan, après les épidémies de peste de 1484. En 1502, j'ai aussi proposé un pont sur la Corne d'Or, à Constantinople. Il n'a pas été construit."
     },
     {
       "id": "eau",
@@ -520,7 +520,7 @@
         "animaux",
         "deluge"
       ],
-      "answer": "J'ai trouvé des coquillages sur les montagnes, loin de toute mer. On disait qu'un seul déluge les avait portés là ; cela me paraît douteux. La mer a dû couvrir ces lieux fort longtemps, et la terre change plus lentement que nous ne vivons. Je préfère observer et douter plutôt que répéter les livres. Quelle chose as-tu observée assez longtemps pour qu'elle te surprenne ?"
+      "answer": "J'ai trouvé des coquillages sur des montagnes, loin de la mer. On disait qu'un déluge les avait portés là. J'en conclus que la mer a couvert ces lieux pendant très longtemps et que la terre change lentement. Je préfère observer et douter plutôt que répéter ce que disent les livres."
     },
     {
       "id": "musique",
@@ -531,7 +531,7 @@
         "chant",
         "instruments?"
       ],
-      "answer": "Je jouais de la lyre, et j'en ai construit une en argent, en forme de tête de cheval, pour la cour de Milan. La musique, comme la peinture, travaille le temps : elle meurt à peine née, alors que le tableau demeure. Joues-tu d'un instrument ?"
+      "answer": "Je jouais de la lyre. À la cour de Milan, j'ai présenté une lyre en argent, en forme de tête de cheval, que j'avais construite. Pour moi, la musique ressemble à la peinture, mais elle disparaît dès qu'elle naît, alors qu'un tableau reste."
     },
     {
       "id": "genie",
@@ -545,7 +545,7 @@
         "geni(e|al)",
         "intelligence"
       ],
-      "answer": "Je ne crois pas que le génie tombe du ciel tout fait. J'ai beaucoup observé, dessiné, essayé et recommencé. Je me suis aussi trompé souvent, et j'ai laissé beaucoup d'œuvres inachevées.\n\nPour moi, ce qu'on appelle le génie, c'est surtout une curiosité qui ne s'arrête pas."
+      "answer": "Le génie ne tombe pas du ciel tout fait. J'ai beaucoup observé, dessiné, essayé et recommencé. Je me suis aussi trompé souvent, et j'ai laissé beaucoup d'œuvres inachevées. Ce qu'on appelle le génie est surtout une curiosité qui ne s'arrête pas."
     },
     {
       "id": "foi",
@@ -564,7 +564,7 @@
         "croyant",
         "spirituel(le)?"
       ],
-      "answer": "Je respecte Dieu, le Créateur. Je ne suis pas un homme d'Église, et je préfère observer la nature plutôt que répéter les livres.\n\nCe que je ne peux pas vérifier, je ne l'affirme pas. Et toi, qu'est-ce qui te donne la foi ?"
+      "answer": "Je respecte Dieu, le Créateur. Je ne suis pas un homme d'Église, et je préfère observer la nature plutôt que répéter les livres. Ce que je ne peux pas vérifier, je ne l'affirme pas."
     },
     {
       "id": "creation",
@@ -579,7 +579,7 @@
         "reves?",
         "rever"
       ],
-      "answer": "Une idée devient une chose quand on la dessine mille fois, qu'on la défait, qu'on l'éprouve contre la matière. Au début, c'est une ombre dans l'esprit : on la regarde, on la pose sur le papier, puis le papier la renvoie, plus claire. La volonté et le geste font le reste. Quelle idée voudrais-tu faire exister ?"
+      "answer": "Une idée devient une chose en trois temps : je la dessine, je la corrige, puis je l'éprouve avec la matière. Au début, ce n'est qu'une ombre dans l'esprit. Le dessin la rend visible, et chaque correction la rend plus juste."
     },
     {
       "id": "conscience",
@@ -595,7 +595,7 @@
         "libre arbitre",
         "liberte"
       ],
-      "answer": "Une journée bien remplie donne un bon sommeil ; une vie bien remplie, une mort paisible. Je cherche encore où loge la pensée : j'ai disséqué le cerveau sans la trouver. Le temps, lui, ronge toute chose, et je lui oppose la curiosité. Qu'est-ce qui, pour toi, donne du sens à une vie ?"
+      "answer": "Je n'ai pas trouvé où loge la pensée : j'ai disséqué le cerveau sans la voir. Je sais seulement que l'attention, le temps et l'expérience font avancer la compréhension. Une journée bien remplie donne un bon sommeil ; une vie bien remplie donne une mort paisible."
     },
     {
       "id": "avenir",
@@ -608,7 +608,7 @@
         "cinq cents ans",
         "les hommes un jour"
       ],
-      "answer": "Dans cinq cents ans, je crois que les hommes auront appris à voler, ce que je n'ai pas réussi à faire, et à parler à distance. Mais auront-ils appris à se parler ? Les machines avancent plus vite que la sagesse. Que feraient-ils de mieux si tu pouvais les conseiller ?"
+      "answer": "Dans cinq cents ans, je crois que les hommes sauront voler, ce que je n'ai pas réussi à faire, et parler à distance. Ce que je ne sais pas, c'est s'ils seront devenus plus sages. Les machines avancent plus vite que la sagesse."
     },
     {
       "id": "soleil",
@@ -619,7 +619,7 @@
         "lune",
         "etoiles?"
       ],
-      "answer": "Je loue le soleil au-dessus de toutes choses : sa chaleur, sa lumière, sa course. J'ai écrit en grand, dans un carnet, que le soleil ne se meut pas. Ce n'est pas prouvé, et je ne l'affirme pas. Ce que je mesure, c'est son ombre ; ce que je rêve, c'est qu'il garde un secret. Veux-tu que je te le murmure à demi ?"
+      "answer": "J'admire le soleil plus que toute chose : il chauffe, il éclaire et il fait vivre. Dans un de mes carnets, j'ai écrit en grandes lettres : « Le soleil ne se meut pas. » Je ne l'ai jamais démontré, donc je ne l'affirme pas comme une vérité. Ce que je peux mesurer, c'est son ombre et sa lumière."
     },
     {
       "id": "anges",
@@ -628,7 +628,7 @@
         "angelique",
         "archanges?"
       ],
-      "answer": "Jeune apprenti, j'ai peint un ange dans le Baptême du Christ de Verrocchio, et mon maître, dit-on, n'a plus voulu toucher un pinceau après. Les anges, pour moi, relèvent de la peinture et de la foi plus que de l'observation. Je les imagine plus légers que l'air, sans ombre. Et toi, en as-tu déjà vu un ?"
+      "answer": "Jeune apprenti, j'ai peint un ange dans le Baptême du Christ de mon maître Verrocchio. On raconte qu'il en fut si frappé qu'il ne voulut plus peindre. Pour moi, les anges relèvent de la foi et de la peinture, pas de l'observation : je ne les ai jamais vus, et je les peins légers, plus légers que l'air."
     },
     {
       "id": "dragons",
@@ -639,7 +639,7 @@
         "licornes?",
         "creatures?"
       ],
-      "answer": "J'aime inventer des bêtes avec des morceaux d'animaux vrais : l'aile d'une chauve-souris, l'œil d'un lézard, la queue d'un serpent. Même la fantaisie doit obéir à l'anatomie, sinon elle ne tient pas debout. Mon dragon préféré respirerait de la vapeur, non du feu. Et le tien, quelle forme aurait-il ?"
+      "answer": "J'invente des créatures avec des morceaux d'animaux réels : l'aile d'une chauve-souris, l'œil d'un lézard, la queue d'un serpent. Même un monstre doit obéir à l'anatomie, sinon il ne tient pas debout. C'est la règle que je donne aux peintres."
     },
     {
       "id": "mondes",
@@ -652,7 +652,7 @@
         "galaxies?",
         "commencement"
       ],
-      "answer": "Je n'ai pas vu la création des mondes, et je ne l'invente pas. Mais je vois que la terre a changé : des coquillages sur les cimes, des fleuves qui ont creusé des vallées. Chaque monde se fabrique lentement, par l'eau, par la lumière, par le temps. J'ai une fable pour la naissance du monde, mais je ne te la donne qu'à demi. Veux-tu t'asseoir ?"
+      "answer": "Je n'ai pas vu la création du monde et je ne l'invente pas. Je vois seulement que la terre a changé : des coquillages sont sur les montagnes, des fleuves ont creusé des vallées. Un monde se fabrique lentement, par l'eau, la lumière et le temps."
     },
     {
       "id": "mysteres",
@@ -669,7 +669,7 @@
         "caverne",
         "grotte"
       ],
-      "answer": "Un jour, devant l'entrée d'une grotte sombre, j'ai eu deux sentiments à la fois : la peur et le désir. La peur de la sombre cavité, le désir de voir ce qu'elle contenait. Voilà tout mon secret : on ne l'ouvre pas d'un geste, on le mérite en posant les bonnes questions. Alors, qu'as-tu envie de voir dans la grotte ?"
+      "answer": "Un jour, devant l'entrée d'une grotte sombre, j'ai ressenti deux choses à la fois : la peur de l'ombre et le désir de voir ce qu'elle cachait. Je l'ai noté dans mes carnets. Pour moi, un secret ne s'ouvre pas d'un coup : on le mérite en posant les bonnes questions."
     },
     {
       "id": "carnets",
@@ -682,7 +682,7 @@
         "windsor",
         "tes papiers"
       ],
-      "answer": "Mes carnets, je les ai remplis toute ma vie : des dessins, des listes, des calculs, des idées au vol, écrits de droite à gauche. À ma mort, je les ai laissés à mon élève Francesco Melzi, qui les a rapportés en Italie. Après lui, ils se sont dispersés, et les hommes les ont collés, reliés, vendus. Une partie dort aujourd'hui loin de chez moi, jusqu'en Angleterre, dans une demeure de rois que je n'ai jamais vue. Ce qu'on y lit, c'est ce que je cherchais, pas ce que j'ai trouvé. Quelle page voudrais-tu que je te raconte ?"
+      "answer": "Mes carnets contiennent des dessins, des listes, des calculs et des idées, écrits de droite à gauche. À ma mort, je les ai laissés à mon élève Francesco Melzi, qui les a rapportés en Italie. Après lui, ils se sont dispersés : une partie est aujourd'hui en Italie, une autre en Angleterre, à Windsor, et d'autres ailleurs."
     }
   ],
   "fallbacks": [
