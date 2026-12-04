@@ -18,7 +18,7 @@ export type Theme = {
 
 export const CATEGORIES: Category[] = [
   { id: "classiques", label: "Classiques", motto: "Sa vie, son siècle, les choses ordinaires" },
-  { id: "recherches", label: "Recherches", motto: "Ce que l'œil observe et que la main éprouve" },
+  { id: "recherches", label: "Recherches et rêves", motto: "Ce que l'œil observe et ce que l'esprit rêve" },
   { id: "profondes", label: "Profondes", motto: "Ce qui ne se mesure pas au compas" },
   { id: "secretes", label: "Secrètes", motto: "Ces portes ne s'ouvrent pas d'un geste" }
 ];

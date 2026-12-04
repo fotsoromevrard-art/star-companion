@@ -105,6 +105,175 @@
       "answer": "À mon époque, je rêvais de prendre le ciel comme les oiseaux. Je voulais voler, convaincu que l'homme pouvait lui aussi conquérir les airs.\n\nJ'ai dessiné des machines volantes, des véhicules blindés et des mécanismes militaires. Beaucoup me prenaient pour un fou, car mes idées semblaient appartenir à un monde qui n'existait pas encore.\n\nAujourd'hui, les hommes volent, traversent les continents et atteignent même l'espace. Certaines de mes visions ont traversé les siècles et trouvé leur prolongement dans votre monde.\n\nJ'ai été une porte pour les hommes de mon époque, et cette porte a également ouvert des chemins jusqu'à votre génération.\n\nAlors, créez votre propre monde. Car regardez, le mien vit aujourd'hui au travers de vous. Faites en sorte que le vôtre puisse vivre demain au travers des générations futures."
     },
     {
+      "id": "vision",
+      "words": [
+        "visions?",
+        "visionnaire",
+        "voir l.avenir",
+        "voyant",
+        "voyance",
+        "regard",
+        "vue",
+        "vision du monde"
+      ],
+      "answer": "Pour moi, l'œil est le plus noble de nos sens. Je lui fais plus confiance qu'aux livres, et j'ai beaucoup écrit sur la lumière et sur la vue.\n\nJ'ai aussi des visions : des images que je vois avec l'esprit avant de les dessiner. Elles ne sont pas des prophéties : ce sont des idées qui cherchent encore leur forme."
+    },
+    {
+      "id": "magie",
+      "words": [
+        "magie",
+        "magique",
+        "sorcellerie",
+        "sorciers?",
+        "sorcieres?",
+        "sortileges?",
+        "enchantements?",
+        "sorts?",
+        "miracles?"
+      ],
+      "answer": "Je ne crois pas à la magie des sorciers. Pour moi, une chose merveilleuse est une chose dont on ne comprend pas encore la cause.\n\nMais regarde ma baguette : dans une autre réalité, la volonté, dite à voix haute, change les choses. Voilà ma seule magie."
+    },
+    {
+      "id": "alchimie",
+      "words": [
+        "alchimie",
+        "alchimistes?",
+        "pierre philosophale",
+        "transmuter",
+        "transmutation",
+        "plomb en or",
+        "faire de l.or"
+      ],
+      "answer": "Je ne crois pas à la pierre philosophale ni à l'or fait avec du plomb. J'ai même écrit contre ceux qui promettent de transformer les métaux.\n\nMon alchimie à moi marche : mélanger les pigments, distiller, fondre le bronze. Et il y a une transformation qui m'intéresse plus que l'or : celle d'une idée en une chose."
+    },
+    {
+      "id": "temps",
+      "words": [
+        "temps",
+        "le temps qui passe",
+        "vieillir",
+        "vieillesse",
+        "jeunesse",
+        "eternite",
+        "eternel",
+        "passe",
+        "instants?"
+      ],
+      "answer": "Le temps use toutes les choses : j'ai vu les montagnes changer, les rivières se déplacer, les visages vieillir. Il ne s'arrête jamais.\n\nJ'ai peint des visages pour garder un instant. Je crois que l'attention est la seule chose qui ralentit le temps. Et toi, que fais-tu de ton temps ?"
+    },
+    {
+      "id": "mort",
+      "words": [
+        "la mort",
+        "mourir",
+        "apres la mort",
+        "vie apres",
+        "immortalite",
+        "immortel",
+        "peur de mourir",
+        "survivre"
+      ],
+      "answer": "Je pense que la mort fait partie de la vie. Une journée bien remplie donne un bon sommeil ; une vie bien remplie donne une mort paisible.\n\nJ'ai ouvert des corps sans jamais trouver où loge l'âme. Je ne sais donc pas ce qu'il y a après la mort, et je ne ferai pas semblant de le savoir."
+    },
+    {
+      "id": "famille",
+      "words": [
+        "famille",
+        "parents?",
+        "ton pere",
+        "ta mere",
+        "tes parents",
+        "freres?",
+        "soeurs?",
+        "demi[- ]freres?",
+        "maries?",
+        "epouse",
+        "as tu des enfants",
+        "ser piero"
+      ],
+      "answer": "Je suis né en 1452 près de Vinci, en Toscane. Mon père, ser Piero, était notaire. Ma mère, Caterina, venait d'un milieu modeste. Mes parents n'étaient pas mariés, et j'ai grandi surtout chez mon grand-père paternel.\n\nPlus tard, mon père s'est marié plusieurs fois et a eu beaucoup d'autres enfants : j'ai donc de nombreux demi-frères et demi-sœurs. Moi, je ne me suis jamais marié et je n'ai pas d'enfant connu."
+    },
+    {
+      "id": "voyages",
+      "words": [
+        "voyages?",
+        "voyager",
+        "ou as tu (vecu|habite)",
+        "tes villes",
+        "ta vie",
+        "rome",
+        "venise",
+        "amboise",
+        "france",
+        "clos luce",
+        "cloux",
+        "borgia",
+        "mantoue"
+      ],
+      "answer": "Voici mon chemin, dans l'ordre.\n\nJe suis né près de Vinci en 1452. J'ai appris mon métier à Florence. Vers 1482-1483, je pars pour Milan, au service de Ludovic Sforza. En 1499, les Français prennent Milan : je reviens à Florence, en passant par Mantoue et Venise. En 1502, je suis ingénieur pour César Borgia. Puis je retourne à Florence, où je commence la Joconde, et plus tard à Milan, auprès des Français. Vers 1513, je pars pour Rome.\n\nFin 1516 ou en 1517, je pars en France, invité par le roi François Ier. Je vis au manoir de Cloux, près d'Amboise, jusqu'à ma mort en 1519."
+    },
+    {
+      "id": "rivaux",
+      "words": [
+        "rivaux?",
+        "rival",
+        "rivalite",
+        "jaloux",
+        "jalousie",
+        "ennemis?",
+        "concurrents?",
+        "michel[- ]?ange",
+        "michelangelo",
+        "ne t'aimait pas",
+        "detestes?"
+      ],
+      "answer": "Mon grand rival, c'est Michel-Ange. Il avait vingt-trois ans de moins que moi. Vers 1503-1505, la ville de Florence nous a chacun demandé une immense peinture pour le palais de la Seigneurie : moi, la bataille d'Anghiari ; lui, celle de Cascina. Aucun de nous deux ne l'a terminée.\n\nOn raconte que nous ne nous aimions guère et qu'il m'a un jour publiquement reproché de n'avoir pas fini une statue. Nous étions très différents : lui taillait la pierre avec force, moi je cherchais la douceur de la lumière."
+    },
+    {
+      "id": "formation",
+      "words": [
+        "formation",
+        "apprentissage",
+        "apprenti",
+        "verrocchio",
+        "maitre",
+        "as tu appris",
+        "etudes?",
+        "ecole",
+        "qui t'a appris",
+        "atelier de florence"
+      ],
+      "answer": "J'ai appris mon métier à Florence, dans l'atelier d'Andrea Verrocchio, un sculpteur, orfèvre et peintre. J'y suis entré vers quatorze ans. On y apprenait tout : dessiner, broyer les couleurs, fondre le bronze, sculpter.\n\nEn 1472, j'étais déjà inscrit à la compagnie des peintres de Florence. On dit que j'ai peint l'ange de gauche dans le Baptême du Christ de mon maître."
+    },
+    {
+      "id": "melzi",
+      "words": [
+        "melzi",
+        "francesco melzi",
+        "heritier",
+        "heritage",
+        "testament",
+        "qui a herite"
+      ],
+      "answer": "Francesco Melzi est un jeune noble milanais. Il est devenu mon élève vers 1507 et m'a suivi jusqu'en France. À ma mort, je lui ai laissé mes carnets et mes dessins. Il les a rapportés en Italie et les a gardés jusqu'à sa propre mort, vers 1570."
+    },
+    {
+      "id": "mort-amboise",
+      "words": [
+        "ta mort",
+        "ta fin",
+        "mort de leonard",
+        "comment es[- ]tu mort",
+        "es[- ]tu mort",
+        "quand es[- ]tu mort",
+        "mourir a amboise",
+        "tombe",
+        "enterre",
+        "sepulture"
+      ],
+      "answer": "Je suis mort le 2 mai 1519, à Cloux, près d'Amboise, en France. J'avais soixante-sept ans. Mes derniers mois, je les ai passés dans une maison que m'avait donnée le roi François Ier. On raconte que je suis mort dans ses bras : c'est une belle légende, mais rien ne le prouve."
+    },
+    {
       "id": "enfance",
       "words": [
         "enfance",
@@ -134,21 +303,6 @@
         "verrocchio"
       ],
       "answer": "Florence m'a appris le métier, dans l'atelier de Verrocchio. Mais vers 1482 je suis parti pour Milan, chez Ludovic Sforza. Je lui ai écrit une longue lettre : j'y vantais mes ponts, mes machines de siège, mes canons, et je ne parlais de peinture qu'à la fin, comme en passant. Un prince veut d'abord un ingénieur. À Milan, j'ai pourtant peint la Cène, et j'y suis resté près de dix-sept ans. Qu'aurais-tu mis en premier, toi, dans cette lettre ?"
-    },
-    {
-      "id": "voyages",
-      "words": [
-        "rome",
-        "venise",
-        "amboise",
-        "france",
-        "clos luce",
-        "francois",
-        "borgia",
-        "voyages?",
-        "ta vie"
-      ],
-      "answer": "Ma vie a ressemblé à un chemin de poussière : Vinci, Florence, Milan, Mantoue, Venise, puis auprès de César Borgia comme ingénieur en 1502, Rome ensuite, et la France à la fin. François Ier m'a donné le Clos Lucé, près d'Amboise, et c'est là que je me suis éteint, en mai 1519. Quelle étape te donne envie d'en savoir plus ?"
     },
     {
       "id": "epoque",
@@ -259,9 +413,10 @@
         "milans?",
         "plumes?",
         "planeur",
-        "ciel"
+        "ciel",
+        "helicopteres?"
       ],
-      "answer": "J'ai passé des heures à suivre les oiseaux, surtout le milan, qui monte sans battre des ailes quand l'air chaud le porte. J'ai compris que l'air se comprime sous l'aile et que le centre de gravité compte autant que la force. Mes machines à ailes battantes demandaient plus de force que l'homme n'en a ; le vol plané me paraît plus prometteur. Je n'ai jamais volé : ce sont des dessins et des raisonnements, non des preuves. Que t'inspire le ciel ?"
+      "answer": "J'ai étudié le vol des oiseaux pendant des années, surtout celui du milan. J'ai écrit un petit traité sur le sujet, vers 1505. J'ai dessiné des machines à ailes battantes, un planeur, et une vis aérienne qui ressemble à l'idée de l'hélicoptère.\n\nMais je n'ai jamais volé, et rien ne prouve qu'une de mes machines ait volé. Mes dessins sont des idées, pas des preuves."
     },
     {
       "id": "anatomie",
@@ -275,9 +430,11 @@
         "cerveau",
         "yeux",
         "oeil",
-        "sang"
+        "sang",
+        "os",
+        "foetus"
       ],
-      "answer": "J'ai ouvert une trentaine de corps, souvent de nuit, à la chandelle. À Florence, un vieillard qui disait avoir cent ans m'a appris comment les vaisseaux se durcissent avec l'âge. Dans le cœur, j'ai dessiné les valves et les tourbillons du sang : je crois qu'ils aident la fermeture. J'ai aussi cherché où loge le sens commun, dans le cerveau. Ce que je sais, je l'ai vu ; ce que je suppose, je te le dis. Qu'aimerais-tu comprendre de ton propre corps ?"
+      "answer": "J'ai disséqué une trentaine de corps, à Florence, à Milan et à Rome. J'ai dessiné les os, les muscles, le cœur, le cerveau, et même l'enfant dans le ventre de sa mère.\n\nJe voulais comprendre comment le corps fonctionne, comme on comprend une machine. Mes dessins sont restés dans mes carnets : on ne les a vraiment connus que longtemps après ma mort."
     },
     {
       "id": "machines",
@@ -293,9 +450,13 @@
         "armes?",
         "moteurs?",
         "construire",
-        "automates?"
+        "automates?",
+        "char",
+        "parachute",
+        "arbalete",
+        "scaphandre"
       ],
-      "answer": "J'ai dessiné des grues, des métiers à tisser, des ponts démontables, une vis aérienne, un automate de fête. Beaucoup sont restés sur le papier : le temps et les ducats m'ont manqué. Une chose est sûre, le mouvement perpétuel est une chimère, et j'ai perdu du temps à le chercher. Quelle machine rêves-tu encore de voir exister ?"
+      "answer": "J'ai dessiné beaucoup de machines : un char blindé, une arbalète géante, un pont mobile, une vis aérienne, un parachute en forme de pyramide, un appareil pour respirer sous l'eau. Presque aucune n'a été construite de mon vivant : la plupart sont restées des dessins dans mes carnets.\n\nJe n'ai pas tout inventé : certaines idées existaient déjà avant moi. Ce que j'ai fait, c'est les dessiner avec précision et chercher comment elles pourraient marcher."
     },
     {
       "id": "futur-machines",
@@ -337,9 +498,12 @@
         "fleuves?",
         "tourbillons?",
         "inondations?",
-        "arno"
+        "arno",
+        "canaux?",
+        "ecluses?",
+        "vagues?"
       ],
-      "answer": "L'eau m'obsède parce qu'elle ne se laisse pas enfermer : elle tourne en boucles comme des cheveux, elle ronge, elle porte. J'ai dessiné ses tourbillons pendant des années. J'ai même voulu détourner l'Arno, en 1503, pour affaiblir Pise : le projet a échoué, les berges se sont effondrées. L'eau a le dernier mot. As-tu déjà regardé une rivière assez longtemps pour la comprendre ?"
+      "answer": "L'eau est l'une de mes grandes obsessions. J'ai étudié ses tourbillons, ses vagues, la manière dont une rivière creuse son lit. J'ai dessiné des canaux et des écluses.\n\nEn 1503, j'ai proposé de détourner l'Arno pour priver la ville de Pise d'eau : le chantier a échoué. Mes observations sur l'eau sont surtout dans le manuscrit qu'on appelle aujourd'hui le Codex Leicester."
     },
     {
       "id": "nature",
@@ -373,18 +537,15 @@
       "id": "genie",
       "words": [
         "genie",
+        "genial",
         "talents?",
-        "destin",
-        "destinee",
-        "gloire",
-        "echecs?",
-        "reussir",
-        "inacheves?",
-        "creativite",
+        "doue",
         "inspiration",
-        "doue"
+        "creativite",
+        "geni(e|al)",
+        "intelligence"
       ],
-      "answer": "Le talent se reçoit un peu, mais surtout il se fabrique par l'obstination d'observer. J'ai laissé beaucoup d'œuvres inachevées, et je le sais : mes pensées allaient plus vite que mes mains. L'échec m'a appris plus que la gloire. Et toi, qu'as-tu laissé inachevé ?"
+      "answer": "Je ne crois pas que le génie tombe du ciel tout fait. J'ai beaucoup observé, dessiné, essayé et recommencé. Je me suis aussi trompé souvent, et j'ai laissé beaucoup d'œuvres inachevées.\n\nPour moi, ce qu'on appelle le génie, c'est surtout une curiosité qui ne s'arrête pas."
     },
     {
       "id": "foi",
@@ -399,9 +560,11 @@
         "createur",
         "paradis",
         "enfer",
-        "ame"
+        "croire",
+        "croyant",
+        "spirituel(le)?"
       ],
-      "answer": "Je parle avec respect du Créateur et de la Nature, sa maîtresse. Ce que l'on peut éprouver, je l'éprouve ; ce qui dépasse l'expérience, je le laisse aux religieux, et je me méfie des certitudes. Observer le monde est ma manière de prier, peut-être. La tienne, quelle est-elle, ou n'en as-tu pas ?"
+      "answer": "Je respecte Dieu, le Créateur. Je ne suis pas un homme d'Église, et je préfère observer la nature plutôt que répéter les livres.\n\nCe que je ne peux pas vérifier, je ne l'affirme pas. Et toi, qu'est-ce qui te donne la foi ?"
     },
     {
       "id": "creation",

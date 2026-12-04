@@ -147,3 +147,24 @@ describe("réponses fournies par le créateur", () => {
     assert.equal(matchAnswer("Qu'as-tu appris en regardant les oiseaux ?")?.id, "vol");
   });
 });
+
+describe("porte Classiques : famille, voyages, rivaux", () => {
+  const cases: Array<[string, string]> = [
+    ["Parle-moi de ta famille", "famille"], ["Qui était ton père ?", "famille"], ["As-tu des frères et sœurs ?", "famille"],
+    ["Où as-tu voyagé ?", "voyages"], ["Pourquoi es-tu parti en France ?", "voyages"], ["Es-tu allé à Rome ?", "voyages"],
+    ["Qui était ton rival ?", "rivaux"], ["Que penses-tu de Michel-Ange ?", "rivaux"],
+    ["Qui t'a appris à peindre ?", "formation"], ["Parle-moi de Verrocchio", "formation"],
+    ["Qui était Melzi ?", "melzi"], ["Comment es-tu mort ?", "mort-amboise"], ["Où es-tu enterré ?", "mort-amboise"]
+  ];
+  for (const [question, id] of cases) it(`${id} : ${question}`, () => assert.equal(matchAnswer(question)?.id, id));
+});
+
+describe("portes Recherches et rêves, Profondes, Secrètes", () => {
+  const cases: Array<[string, string]> = [
+    ["Quelles machines as-tu inventées ?", "machines"], ["Comment voler comme un oiseau ?", "vol"], ["Combien de corps as-tu disséqués ?", "anatomie"],
+    ["Pourquoi l'eau t'obsède ?", "eau"], ["D'où vient ton génie ?", "genie"], ["Crois-tu en Dieu ?", "foi"],
+    ["Que se passe-t-il après la mort ?", "mort"], ["As-tu peur de la mort ?", "dissection"], ["Que penses-tu du temps qui passe ?", "temps"], ["Crois-tu à l'alchimie ?", "alchimie"],
+    ["La magie existe-t-elle ?", "magie"], ["Parle-moi de ta vision du monde", "vision"], ["Y a-t-il des anges ?", "anges"], ["Les dragons existent-ils ?", "dragons"]
+  ];
+  for (const [question, id] of cases) it(`${id} : ${question}`, () => assert.equal(matchAnswer(question)?.id, id));
+});
