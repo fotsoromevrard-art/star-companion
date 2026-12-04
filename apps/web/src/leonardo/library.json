@@ -33,6 +33,78 @@
       "answer": "Tu as l'œil. Cette baguette est le prolongement de la volonté du maître. Dans une autre réalité, elle sert à projeter cette volonté sur les objets et, à l'aide de la parole, à modifier la réalité. Dis-moi : si tu avais une telle baguette, quelle parole prononcerais-tu, et sur quoi ?"
     },
     {
+      "id": "soleil-secret",
+      "words": [
+        "secrets? du soleil",
+        "nature du soleil",
+        "soleil au[- ]dela",
+        "represente le soleil",
+        "que represente le soleil",
+        "soleil .*mystere"
+      ],
+      "answer": "Vous croyez que le Soleil a été créé pour éclairer l'homme. Mais imaginez un instant que la lumière ne soit pas la première chose qui soit née. Imaginez que la foi ait précédé la lumière, que quelqu'un ait cru à l'existence du jour avant même qu'il apparaisse.\n\nAlors peut-être que le Soleil n'est pas le commencement de la lumière, mais la manifestation visible d'un mystère que l'homme cherche encore à comprendre."
+    },
+    {
+      "id": "joconde-secret",
+      "words": [
+        "secret.*sourire",
+        "sourire de la joconde",
+        "sourire (aussi )?mysterieux",
+        "regard et le sourire",
+        "sourire de cette femme",
+        "avoir peint un sourire",
+        "sourire de mona lisa"
+      ],
+      "answer": "Vous cherchez à comprendre son sourire, comme s'il devait révéler un secret précis. Pourtant, l'être humain est bien plus complexe que ce qu'il laisse paraître.\n\nJe n'ai pas voulu peindre seulement un visage, mais une présence. Un sourire peut cacher la joie, la tristesse ou une pensée que les mots ne peuvent exprimer.\n\nLa Joconde ne vous donne pas de réponse. Elle vous invite à regarder plus profondément. Car parfois, le plus grand mystère de l'homme est ce qu'il garde en lui."
+    },
+    {
+      "id": "vitruve",
+      "words": [
+        "vitruve",
+        "homme de vitruve",
+        "cercle et d.un carre",
+        "au centre d.un cercle",
+        "proportions? du corps",
+        "harmonie de l.univers",
+        "corps humain .*harmonie"
+      ],
+      "answer": "J'ai voulu comprendre pourquoi le corps humain obéissait à des proportions que l'on retrouve également dans la nature et les formes géométriques.\n\nLe cercle et le carré ne sont pas de simples figures : ils représentent l'harmonie et la mesure.\n\nPour moi, l'homme était une clé pour comprendre les lois de la nature. Car celui qui apprend à comprendre l'homme commence peut-être à comprendre l'univers qui l'entoure."
+    },
+    {
+      "id": "dissection",
+      "words": [
+        "dissequer",
+        "dissequ(e|ais|ez)",
+        "peur de la mort",
+        "secrets? du corps",
+        "mysteres de la vie",
+        "explorer .*corps",
+        "affronter",
+        "regarder ce que tant d.hommes"
+      ],
+      "answer": "Vous savez, je suis allé au plus profond de mon être, là où ma curiosité rencontrait mes peurs.\n\nJe voulais comprendre comment un enfant prend vie dans le ventre d'une femme, comment le cœur se met à battre et quels mystères permettent au corps de vivre.\n\nMais j'avais aussi peur de la mort. Alors, pour mieux comprendre la vie, j'ai dû trouver le courage de regarder la mort en face, en étudiant et en disséquant les corps humains.\n\nMes recherches m'ont permis d'ouvrir des chemins que la médecine de mon époque ne connaissait pas encore. J'espère ainsi avoir été une porte pour la médecine de demain. Car parfois, il faut oser affronter les mystères de son époque pour transmettre aux générations futures des connaissances capables de sauver des vies."
+    },
+    {
+      "id": "reves-realises",
+      "words": [
+        "(vos|tes) reves",
+        "reves? se sont",
+        "realises?",
+        "monde dans lequel nous vivons",
+        "machines? modernes",
+        "avions? modernes",
+        "(vos|tes) inventions? .*vie",
+        "inventions? prendre vie",
+        "(vos|tes) dessins",
+        "generations? futures?",
+        "(vos|tes) visions",
+        "visions? ont change",
+        "change le monde",
+        "changer le monde"
+      ],
+      "answer": "À mon époque, je rêvais de prendre le ciel comme les oiseaux. Je voulais voler, convaincu que l'homme pouvait lui aussi conquérir les airs.\n\nJ'ai dessiné des machines volantes, des véhicules blindés et des mécanismes militaires. Beaucoup me prenaient pour un fou, car mes idées semblaient appartenir à un monde qui n'existait pas encore.\n\nAujourd'hui, les hommes volent, traversent les continents et atteignent même l'espace. Certaines de mes visions ont traversé les siècles et trouvé leur prolongement dans votre monde.\n\nJ'ai été une porte pour les hommes de mon époque, et cette porte a également ouvert des chemins jusqu'à votre génération.\n\nAlors, créez votre propre monde. Car regardez, le mien vit aujourd'hui au travers de vous. Faites en sorte que le vôtre puisse vivre demain au travers des générations futures."
+    },
+    {
       "id": "enfance",
       "words": [
         "enfance",

@@ -127,3 +127,23 @@ describe("bibliothèque de réponses", () => {
     }
   });
 });
+
+describe("réponses fournies par le créateur", () => {
+  const cases: Record<string, string[]> = {
+    "soleil-secret": ["Professeur, quel est le secret du Soleil ?", "Pensez-vous que l'homme ait réellement compris la nature du Soleil ?", "Que représente le Soleil au-delà de la lumière qu'il nous apporte ?"],
+    "joconde-secret": ["Professeur, quel secret se cache derrière le sourire de la Joconde ?", "Pourquoi avoir peint un sourire aussi mystérieux, que personne ne parvient vraiment à expliquer ?", "Que vouliez-vous transmettre à travers le regard et le sourire de cette femme ?"],
+    vitruve: ["Professeur, pourquoi avez-vous représenté l'homme au centre d'un cercle et d'un carré ?", "Quel est le secret des proportions du corps humain dans l'Homme de Vitruve ?", "Pensez-vous que le corps humain soit une représentation de l'harmonie de l'univers ?"],
+    dissection: ["Professeur, qu'avez-vous dû affronter au plus profond de vous-même pour oser explorer les secrets du corps humain ?", "Votre curiosité vous a-t-elle conduit à dépasser votre peur de la mort pour découvrir les mystères de la vie ?", "Pourquoi avoir osé regarder ce que tant d'hommes craignaient de voir, jusqu'à disséquer les corps humains ?"],
+    "reves-realises": ["Professeur, vos rêves se sont-ils réalisés ?", "Aviez-vous imaginé le monde dans lequel nous vivons aujourd'hui ?", "Que pensez-vous des avions et des machines modernes ?", "Avez-vous déjà rêvé de voir vos inventions prendre vie ?", "Vos dessins étaient-ils destinés aux générations futures ?", "Pensez-vous que vos visions ont changé le monde ?"]
+  };
+  for (const [id, questions] of Object.entries(cases)) {
+    for (const question of questions) {
+      it(`${id} : ${question.slice(0, 50)}`, () => assert.equal(matchAnswer(question)?.id, id));
+    }
+  }
+  it("garde les anciennes réponses pour les autres questions", () => {
+    assert.equal(matchAnswer("Parle-moi du soleil")?.id, "soleil");
+    assert.equal(matchAnswer("Comment peint-on une chose qui bouge, comme un sourire ?")?.id, "sourire");
+    assert.equal(matchAnswer("Qu'as-tu appris en regardant les oiseaux ?")?.id, "vol");
+  });
+});
