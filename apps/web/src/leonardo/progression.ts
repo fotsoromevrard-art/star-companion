@@ -110,8 +110,6 @@ export const analyseCuriosity = (messages: CuriosityMessage[]): ProgressState =>
     const turn: TurnSignals = { text, themes, hypothesis, deepening, linked: isLink };
     for (const treasure of TREASURES) {
       if (state.discoveries.some((found) => found.treasureId === treasure.id)) continue;
-      // Aucun secret au seuil : il faut qu'une conversation ait commencé.
-      if (treasure.kind === "secret" && state.questions < 3) continue;
       if (treasure.isOpen(state, turn)) {
         state.discoveries.push({ treasureId: treasure.id, messageId: message.id, at: message.createdAt });
       }

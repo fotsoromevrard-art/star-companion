@@ -14,6 +14,13 @@ const upsert = (list: MessageDTO[], message: MessageDTO) =>
     ? list.map((item) => (item.id === message.id ? message : item))
     : [...list, message];
 
+/** La réponse prête, suivie de la page du carnet quand la question ouvre un trésor. */
+const withTreasures = (scripted: { id: string; answer: string } | null, treasures: Treasure[]) => {
+  const pages = treasures.filter((treasure) => !(treasure.id === "baguette" && scripted?.id === "baguette")).map((treasure) => treasure.page);
+  if (!pages.length) return scripted?.answer ?? fallbackAnswer();
+  return [scripted?.answer, ...pages].filter(Boolean).join("\n\n");
+};
+
 export function useConversation(characterId: string, chatId: string) {
   const [messages, setMessages] = useState<MessageDTO[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -102,7 +109,7 @@ export function useConversation(characterId: string, chatId: string) {
       const scripted = matchAnswer(text);
       const treasures = await prepareTurn(characterId, chatId, text);
       const asked = await api.messages.create({ chatId, role: "user", content: text });
-      const answered = await api.messages.create({ chatId, role: "assistant", characterId, content: scripted?.answer ?? fallbackAnswer() });
+      const answered = await api.messages.create({ chatId, role: "assistant", characterId, content: withTreasures(scripted, treasures) });
       setMessages((list) => upsert(upsert(list, asked), answered));
       finish();
       if (treasures.length) setFound(treasures);

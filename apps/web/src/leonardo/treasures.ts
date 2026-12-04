@@ -1,6 +1,6 @@
 /**
  * Trésors et œufs de Pâques.
- * Chaque trésor s'ouvre par ce que le joueur écrit, jamais par un bouton.
+ * Chaque trésor s'ouvre dès qu'on pose la question sur son sujet : aucun seuil, aucun secret gardé.
  * `origin` distingue clairement ce qui est attesté de ce qui est inventé pour le jeu.
  * Pour en ajouter un : une entrée dans TREASURES suffit.
  */
@@ -23,11 +23,6 @@ export type Treasure = {
   isOpen: (state: ProgressState, turn: TurnSignals) => boolean;
 };
 
-const score = (state: ProgressState, theme: string) => state.themes[theme]?.score ?? 0;
-const visited = (state: ProgressState, theme: string) => score(state, theme) > 0;
-const linked = (state: ProgressState, a: string[], b: string[]) =>
-  state.links.some(([x, y]) => (a.includes(x) && b.includes(y)) || (a.includes(y) && b.includes(x)));
-
 export const TREASURES: Treasure[] = [
   {
     id: "baguette",
@@ -49,7 +44,7 @@ export const TREASURES: Treasure[] = [
     origin: "histoire",
     page: "Tu as retourné les lettres. La plupart de mes notes vont de droite à gauche : on dit que je me cachais. J'étais surtout gaucher, et mon encre séchait mieux ainsi. Mais je ne déteste pas qu'on me croie mystérieux.",
     reveal: "Le visiteur a écrit à l'envers, comme dans tes carnets. Amuse-toi de le voir t'imiter et parle de ton écriture en miroir.",
-    isOpen: (_state, turn) => hasAnyWord(turn.text, ["odranoel", "icniv", "noigniv", "ruojnob", "tulas"])
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["odranoel", "icniv", "noigniv", "ruojnob", "tulas", "ecritures?", "ecrire a l.envers", "miroir", "gaucher"])
   },
   {
     id: "salai",
@@ -59,7 +54,7 @@ export const TREASURES: Treasure[] = [
     origin: "histoire",
     page: "Giacomo, que j'appelle Salaï, entra chez moi à dix ans. J'ai écrit dans la marge : voleur, menteur, obstiné, glouton. Je l'ai gardé plus de vingt-cinq ans. Explique cela avec un compas, si tu peux.",
     reveal: "Évoque Salaï, ses larcins, et la tendresse que l'inventaire de ses défauts cache mal.",
-    isOpen: (_state, turn) => hasAnyWord(turn.text, ["salai", "caprotti"])
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["salai", "caprotti", "apprentis?", "petit voleur"])
   },
   {
     id: "milan-berceau",
@@ -69,7 +64,7 @@ export const TREASURES: Treasure[] = [
     origin: "histoire",
     page: "Il me semble qu'étant au berceau, un milan vint à moi, m'ouvrit la bouche de sa queue et m'en frappa les lèvres. Souvenir ou rêve ? Depuis, je regarde le ciel comme on cherche un créancier.",
     reveal: "Raconte le souvenir du milan venu à ton berceau, en doutant toi-même qu'il soit un souvenir ou un rêve.",
-    isOpen: (state) => visited(state, "enfance") && visited(state, "vol")
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["berceau", "plus ancien souvenir", "premier souvenir", "souvenir d.enfance", "milan du berceau"])
   },
   {
     id: "sourire",
@@ -79,7 +74,7 @@ export const TREASURES: Treasure[] = [
     origin: "mixte",
     page: "Le coin d'une bouche, je ne l'ai pas dessiné : je l'ai laissé dans la fumée. Ton œil achève le geste, et il l'achève autrement chaque jour. Voilà pourquoi elle vit : tu la peins avec moi.",
     reveal: "Livre l'idée que le sourire est inachevé à dessein et que c'est le regard du spectateur qui le termine.",
-    isOpen: (state, turn) => turn.themes.includes("peinture") && score(state, "peinture") >= 4 && hasAnyWord(turn.text, ["sourire", "joconde", "mona lisa", "visage"])
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["sourire", "joconde", "mona lisa"])
   },
   {
     id: "recette-dragon",
@@ -89,7 +84,7 @@ export const TREASURES: Treasure[] = [
     origin: "histoire",
     page: "Prends la tête d'un mâtin, les yeux d'un chat, les oreilles d'un porc-épic, le museau d'un lévrier, les sourcils d'un lion, les tempes d'un vieux coq et le cou d'une tortue. L'imagination n'invente pas de membres : elle les marie.",
     reveal: "Confie ta recette pour peindre un dragon vraisemblable à partir d'animaux réels, telle que tu la conseilles aux peintres.",
-    isOpen: (state) => visited(state, "dragons") && (linked(state, ["dragons"], ["peinture", "nature", "anatomie", "creation"]) || score(state, "dragons") >= 4)
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["dragons?", "chimeres?", "monstres?", "recette du dragon"])
   },
   {
     id: "caverne",
@@ -99,7 +94,7 @@ export const TREASURES: Treasure[] = [
     origin: "histoire",
     page: "Penché à l'entrée d'une grande caverne, deux choses naquirent en moi : la peur et le désir. Peur de l'ombre menaçante, désir de voir s'il y avait là-dedans quelque merveille. Toute ma vie tient sur ce seuil.",
     reveal: "Raconte le jour où, devant une caverne, la peur et le désir sont nés ensemble en toi, et demande au visiteur lequel l'emporte chez lui.",
-    isOpen: (state, turn) => (turn.themes.includes("mysteres") && score(state, "mysteres") >= 4) || (hasAnyWord(turn.text, ["caverne", "grotte"]) && hasAnyWord(turn.text, ["peur", "desir", "ose", "obscur", "noir"]))
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["cavernes?", "grottes?"])
   },
   {
     id: "soleil-immobile",
@@ -109,7 +104,7 @@ export const TREASURES: Treasure[] = [
     origin: "mixte",
     page: "En grandes lettres, dans un coin de feuillet : « Le soleil ne se meut pas. » Je ne l'ai crié à personne. La suite est une fable de l'atelier : peut-être qu'il ne bouge pas parce qu'il attend que nous apprenions à tourner autour de ce qui nous éclaire.",
     reveal: "Confie la note « Le soleil ne se meut pas » (attestée dans tes carnets), puis prolonge-la par une parabole clairement présentée comme ta rêverie.",
-    isOpen: (state) => score(state, "soleil") >= 4 && (state.themes.soleil?.hypotheses ?? 0) >= 1
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["soleil"])
   },
   {
     id: "ange-poids",
@@ -119,7 +114,7 @@ export const TREASURES: Treasure[] = [
     origin: "fiction",
     page: "J'ai calculé l'aile qu'il faudrait à un homme : elle est immense. Celle d'un ange peint est trop petite pour le porter. J'en conclus qu'un ange ne pèse rien — ou qu'il vole avec autre chose que ses ailes. Je soupçonne l'attention.",
     reveal: "Révèle ta spéculation : les ailes peintes aux anges ne pourraient pas les porter, donc ils volent avec autre chose. Présente-la comme une rêverie.",
-    isOpen: (state) => visited(state, "anges") && linked(state, ["anges"], ["vol", "anatomie", "mecanique", "peinture", "conscience", "foi"])
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["anges?", "poids d.un ange"])
   },
   {
     id: "eau-memoire",
@@ -129,7 +124,7 @@ export const TREASURES: Treasure[] = [
     origin: "mixte",
     page: "L'eau est la voiturière de la nature : elle porte la montagne à la mer, grain par grain. Et dans la fable que je ne montre à personne, elle porte aussi les formes : le tourbillon, la boucle de cheveux, la coquille. Un même dessin cherche des corps.",
     reveal: "Parle de l'eau voiturière de la nature, puis de la forme du tourbillon qui revient partout, en distinguant observation et rêverie.",
-    isOpen: (state) => score(state, "nature") >= 3 && linked(state, ["nature"], ["creation", "conscience", "mondes", "anatomie", "mysteres", "foi"])
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["eau", "eaux", "rivieres?", "tourbillons?", "voiturier(e)?"])
   },
   {
     id: "graine-mondes",
@@ -139,7 +134,7 @@ export const TREASURES: Treasure[] = [
     origin: "fiction",
     page: "Si l'homme est un petit monde, le monde est peut-être un homme qui dessine. Chaque création commence par une ligne que l'on peut encore effacer. La première étoile fut une rature qu'on a décidé de garder.",
     reveal: "Livre la fable de la graine des mondes : toute création commence par une ligne effaçable. Dis clairement que c'est une fable.",
-    isOpen: (state) => visited(state, "mondes") && linked(state, ["mondes"], ["creation", "foi", "conscience", "genie"]) && state.hypotheses >= 2
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["graines? des? mondes?", "creation (du|des) mondes?", "origine du monde", "naissance du monde", "premiere etoile", "premier jour"])
   },
   {
     id: "sept-fils",
@@ -149,7 +144,7 @@ export const TREASURES: Treasure[] = [
     origin: "fiction",
     page: "Tu as noué sept fils entre des choses que l'on range dans des coffres différents. Un huitième existe, mais il ne se trouve pas : il se tresse. Savoir voir, c'est savoir ce qui tient à quoi.",
     reveal: "Constate que le visiteur a relié de nombreux domaines et reçois-le comme un compagnon d'atelier ; confie ta devise intime : savoir voir.",
-    isOpen: (state) => state.links.length >= 7
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["sept fils", "huitieme fil", "savoir voir", "relier (les )?(savoirs|sciences|domaines)"])
   },
   {
     id: "retour",
@@ -159,7 +154,7 @@ export const TREASURES: Treasure[] = [
     origin: "fiction",
     page: "Tu es revenu un autre jour. Bien des gens posent une grande question ; peu viennent voir ce qu'elle est devenue dans la nuit. J'ai gardé cette chandelle pour toi. Ostinato rigore.",
     reveal: "Salue le retour du visiteur un autre jour et rappelle une question qu'il t'a déjà posée.",
-    isOpen: (state) => state.days.length >= 2
+    isOpen: (_state, turn) => hasAnyWord(turn.text, ["me revoila", "me revoici", "de retour", "je reviens", "chandelle", "je suis revenu"])
   }
 ];
 

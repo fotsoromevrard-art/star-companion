@@ -116,7 +116,7 @@ export function NotebookSheet({ characterId, onClose, onOpenSession }: { charact
           })}
           {sealed.map((treasure) => (
             <article key={treasure.id} className="leo-card leo-locked">
-              <h3>{treasure.kind === "secret" ? "Secret scellé" : "Trésor scellé"}</h3>
+              <h3>À découvrir</h3>
               <p>{treasure.riddle}</p>
             </article>
           ))}

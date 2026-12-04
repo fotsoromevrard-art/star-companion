@@ -26,43 +26,30 @@ describe("thèmes", () => {
 });
 
 describe("progression par la curiosité", () => {
-  it("n'ouvre rien à un nouveau venu qui réclame un secret", () => {
-    const messages = [ask("Donne-moi le secret du soleil")];
-    assert.deepEqual(opened(messages), []);
-    assert.equal(stageOf(analyseCuriosity(messages)).level, 0);
-  });
-  it("n'ouvre rien en répétant la même phrase", () => {
+  it("ne compte pas deux fois la même phrase", () => {
     const messages = Array.from({ length: 10 }, () => ask("Pourquoi le soleil ? Et si le soleil pensait ?"));
     assert.equal(analyseCuriosity(messages).questions, 1);
   });
-  it("ouvre le secret du soleil quand on creuse et qu'on suppose, relances comprises", () => {
-    const messages = [
-      ask("Que sais-tu du soleil ?"),
-      ask("Pourquoi ?"),
-      ask("Et si le soleil restait immobile pendant que nous tournons autour ?")
+  it("ouvre un trésor ou un secret dès la première question sur son sujet", () => {
+    const cases: Array<[string, string]> = [
+      ["Parle-moi du soleil", "soleil-immobile"], ["Que sais-tu des dragons ?", "recette-dragon"], ["Y a-t-il des anges ?", "ange-poids"],
+      ["Pourquoi l'eau t'obsède ?", "eau-memoire"], ["Parle-moi d'une grotte", "caverne"], ["Quel est le sourire de la Joconde ?", "sourire"],
+      ["Quel est ton plus ancien souvenir ?", "milan-berceau"], ["Comment va Salaï ?", "salai"], ["Pourquoi écris-tu en miroir ?", "miroir"],
+      ["Me revoilà !", "retour"], ["Parle-moi de la création du monde", "graine-mondes"], ["Que veut dire savoir voir ?", "sept-fils"],
+      ["On dirait une baguette magique !", "baguette"]
     ];
-    assert.ok(opened(messages).includes("soleil-immobile"));
+    for (const [question, id] of cases) assert.ok(opened([ask(question)]).includes(id), `${id} : ${question}`);
+  });
+  it("chaque trésor a une question qui l'ouvre", () => {
+    assert.equal(TREASURES.length, 13);
   });
   it("lie une découverte à la question qui l'a provoquée", () => {
-    const messages = [ask("Raconte ton enfance à Vinci"), ask("Et les oiseaux, tu les regardais voler ?")];
+    const messages = [ask("Raconte ton enfance à Vinci"), ask("Quel est ton premier souvenir ?")];
     const found = analyseCuriosity(messages).discoveries.find((item) => item.treasureId === "milan-berceau");
     assert.equal(found?.messageId, messages[1].id);
   });
-  it("reconnaît les œufs de Pâques", () => {
-    assert.ok(opened([ask("odranoel")]).includes("miroir"));
-    assert.ok(opened([ask("Comment va Salaï ?")]).includes("salai"));
-    assert.ok(opened([ask("Bonjour", "a", 1), ask("Me revoilà", "b", 2)]).includes("retour"));
-  });
-  it("récompense les liens entre domaines", () => {
-    const rich = "Je pense que les anges volent comme les oiseaux, avec des ailes et des muscles";
-    assert.ok(opened([ask("Bonjour maître"), ask("Que fais-tu aujourd'hui ?"), ask(rich)]).includes("ange-poids"));
-  });
-  it("révèle la baguette dès la première question à son sujet, mais pas pour du pain", () => {
-    assert.ok(opened([ask("On dirait une baguette magique !")]).includes("baguette"));
+  it("n'ouvre pas la baguette pour du pain", () => {
     assert.equal(opened([ask("Aimes-tu la baguette de pain ?")]).includes("baguette"), false);
-  });
-  it("n'ouvre aucun secret avant que la conversation ait commencé", () => {
-    assert.equal(opened([ask("Et si le soleil était une graine qui rêve la forme des oiseaux ?")]).includes("soleil-immobile"), false);
   });
   it("transmet à Léonard la découverte du moment et les souvenirs d'une autre séance", () => {
     const old = ask("Quelle machine rêves-tu de construire ?", "ancienne");
