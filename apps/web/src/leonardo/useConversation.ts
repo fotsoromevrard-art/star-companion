@@ -4,7 +4,7 @@ import { useWebSocket } from "../lib/useWebSocket";
 import { generateId } from "../lib/uuid";
 import type { MessageDTO } from "../types";
 import { fallbackAnswer, matchAnswer, refreshLibrary } from "./library";
-import { describeError, hasVoice, loadMessages, prepareTurn } from "./service";
+import { describeError, loadMessages, prepareTurn } from "./service";
 import type { Treasure } from "./treasures";
 
 export type Failure = { message: string; retryMessageId: string | null; needsSettings?: boolean };
@@ -98,38 +98,22 @@ export function useConversation(characterId: string, chatId: string) {
     setFailure(null);
     setFound([]);
     try {
-      const voice = hasVoice(await api.settings.get());
+      // Léonard répond toujours avec sa bibliothèque : la même réponse, quelle que soit la forme de la question.
       const scripted = matchAnswer(text);
-      // Une réponse prête est donnée tout de suite. Une longue question nuancée va plutôt à l'IA, si elle est configurée.
-      if ((scripted && !(voice && text.length > 90)) || !voice) {
-        const treasures = await prepareTurn(characterId, chatId, text);
-        const asked = await api.messages.create({ chatId, role: "user", content: text });
-        const answered = await api.messages.create({ chatId, role: "assistant", characterId, content: scripted?.answer ?? fallbackAnswer() });
-        setMessages((list) => upsert(upsert(list, asked), answered));
-        finish();
-        if (treasures.length) setFound(treasures);
-        void reload().catch(reportLoadError);
-        return true;
-      }
       const treasures = await prepareTurn(characterId, chatId, text);
-      const requestId = generateId();
-      requestRef.current = requestId;
-      lastQuestionRef.current = null;
-      awaitedRef.current = treasures;
-      if (!send({ type: "generate", requestId, chatId, content: text })) {
-        connect();
-        setFailure({ message: "L'atelier n'est pas encore prêt. Réessaie dans un instant.", retryMessageId: null });
-        finish();
-        return false;
-      }
-      setPending(text);
+      const asked = await api.messages.create({ chatId, role: "user", content: text });
+      const answered = await api.messages.create({ chatId, role: "assistant", characterId, content: scripted?.answer ?? fallbackAnswer() });
+      setMessages((list) => upsert(upsert(list, asked), answered));
+      finish();
+      if (treasures.length) setFound(treasures);
+      void reload().catch(reportLoadError);
       return true;
     } catch (error) {
       setFailure({ message: describeError(null, error instanceof Error ? error.message : null), retryMessageId: null });
       finish();
       return false;
     }
-  }, [characterId, chatId, connect, finish, reload, reportLoadError, send]);
+  }, [characterId, chatId, finish, reload, reportLoadError]);
 
   /** Redemande une réponse à une question restée sans suite. */
   const retry = useCallback((messageId: string) => {

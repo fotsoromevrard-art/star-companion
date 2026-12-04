@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import { Icon } from "./icons";
 import { RichText } from "./RichText";
 import { Scene } from "./Scene";
 import type { Treasure } from "./treasures";
 import { useConversation } from "./useConversation";
-import { useVoice } from "./useVoice";
 
 type Props = {
   characterId: string;
@@ -18,21 +17,13 @@ type Props = {
   onSettings: () => void;
 };
 
-export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onTopics, onNotebook, onHistory, onSettings }: Props) {
+export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onTopics, onNotebook, onHistory }: Props) {
   const talk = useConversation(characterId, chatId);
-  const [voiceError, setVoiceError] = useState<string | null>(null);
-  const voice = useVoice(
-    (text) => onDraft((current) => (current.trim() ? `${current.trim()} ${text}` : text)),
-    setVoiceError
-  );
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const stickRef = useRef(true);
 
   const visible = talk.messages.filter((message) => message.role !== "system");
-  const last = visible.at(-1);
-  const unanswered = !talk.busy && last?.role === "user" ? last.id : null;
-  const retryId = talk.busy ? null : talk.failure?.retryMessageId ?? unanswered;
 
   useEffect(() => {
     const list = listRef.current;
@@ -101,26 +92,12 @@ export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onT
             <span><small>{treasure.kind === "secret" ? "Un secret s'ouvre" : "Un trésor découvert"}</small><strong>{treasure.title}</strong></span>
           </button>
         ))}
-        {talk.failure || voiceError || retryId ? (
-          <div className="leo-alert" role="alert">
-            <p>{talk.failure?.message ?? voiceError ?? "Cette question attend encore sa réponse."}</p>
-            {talk.failure?.needsSettings ? <button type="button" className="leo-button" onClick={onSettings}>Ouvrir les réglages</button> : null}
-            {retryId ? <button type="button" className="leo-button" onClick={() => talk.retry(retryId)}>Demander à nouveau</button> : null}
-          </div>
+        {talk.failure ? (
+          <div className="leo-alert" role="alert"><p>{talk.failure.message}</p></div>
         ) : null}
       </div>
 
       <form className="leo-composer" onSubmit={submit}>
-        {voice.supported ? (
-          <button
-            type="button"
-            className={`leo-icon${voice.state === "recording" ? " is-recording" : ""}`}
-            disabled={voice.state === "writing"}
-            aria-label={voice.state === "recording" ? "Terminer la dictée" : "Dicter ma question"}
-            aria-pressed={voice.state === "recording"}
-            onClick={() => { setVoiceError(null); void voice.toggle(); }}
-          ><Icon name="mic" /></button>
-        ) : null}
         <textarea
           ref={inputRef}
           rows={1}
@@ -129,7 +106,7 @@ export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onT
           onChange={(event) => onDraft(event.target.value)}
           onKeyDown={onKeyDown}
           aria-label="Ta question à Léonard"
-          placeholder={voice.state === "writing" ? "Transcription…" : "Ta question…"}
+          placeholder="Ta question…"
         />
         {talk.busy ? (
           <button type="button" className="leo-send" onClick={talk.stop} aria-label="Interrompre la réponse"><Icon name="stop" /></button>
