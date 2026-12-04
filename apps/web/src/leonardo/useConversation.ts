@@ -3,6 +3,7 @@ import { api } from "../lib/api";
 import { useWebSocket } from "../lib/useWebSocket";
 import { generateId } from "../lib/uuid";
 import type { MessageDTO } from "../types";
+import { fallbackAnswer, matchAnswer, refreshLibrary } from "./library";
 import { describeError, hasVoice, loadMessages, prepareTurn } from "./service";
 import type { Treasure } from "./treasures";
 
@@ -84,6 +85,7 @@ export function useConversation(characterId: string, chatId: string) {
 
   useEffect(() => {
     connect();
+    void refreshLibrary();
     void reload().catch(reportLoadError);
   }, [connect, reload, reportLoadError]);
 
@@ -96,10 +98,18 @@ export function useConversation(characterId: string, chatId: string) {
     setFailure(null);
     setFound([]);
     try {
-      if (!hasVoice(await api.settings.get())) {
-        setFailure({ message: "Léonard n'a pas encore de voix : indique un modèle d'intelligence artificielle dans les réglages.", retryMessageId: null, needsSettings: true });
+      const voice = hasVoice(await api.settings.get());
+      const scripted = matchAnswer(text);
+      // Une réponse prête est donnée tout de suite. Une longue question nuancée va plutôt à l'IA, si elle est configurée.
+      if ((scripted && !(voice && text.length > 90)) || !voice) {
+        const treasures = await prepareTurn(characterId, chatId, text);
+        const asked = await api.messages.create({ chatId, role: "user", content: text });
+        const answered = await api.messages.create({ chatId, role: "assistant", characterId, content: scripted?.answer ?? fallbackAnswer() });
+        setMessages((list) => upsert(upsert(list, asked), answered));
         finish();
-        return false;
+        if (treasures.length) setFound(treasures);
+        void reload().catch(reportLoadError);
+        return true;
       }
       const treasures = await prepareTurn(characterId, chatId, text);
       const requestId = generateId();
@@ -119,7 +129,7 @@ export function useConversation(characterId: string, chatId: string) {
       finish();
       return false;
     }
-  }, [characterId, chatId, connect, finish, send]);
+  }, [characterId, chatId, connect, finish, reload, reportLoadError, send]);
 
   /** Redemande une réponse à une question restée sans suite. */
   const retry = useCallback((messageId: string) => {

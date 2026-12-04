@@ -96,3 +96,34 @@ describe("réglages du modèle", () => {
     assert.equal(input.providers.length, 2);
   });
 });
+
+import { fallbackAnswer, matchAnswer, mergeLibrary, type Library } from "../../apps/web/src/leonardo/library";
+import bundledLibrary from "../../apps/web/src/leonardo/library.json";
+
+describe("bibliothèque de réponses", () => {
+  it("répond à chaque question d'amorce des portes", () => {
+    for (const theme of THEMES) {
+      if (theme.opener) assert.ok(matchAnswer(theme.opener), `Aucune réponse pour : ${theme.opener}`);
+    }
+  });
+  it("répond à la baguette et à l'identité", () => {
+    assert.equal(matchAnswer("Que fait cette baguette ?")?.id, "baguette");
+    assert.equal(matchAnswer("Es-tu une IA ?")?.id, "identite");
+  });
+  it("laisse passer ce qu'elle ne connaît pas", () => {
+    assert.equal(matchAnswer("Combien coûte un billet de train pour Lyon ?"), null);
+    assert.ok(fallbackAnswer().length > 10);
+  });
+  it("fusionne une version en ligne : remplace par id, ajoute les nouveaux", () => {
+    const base = bundledLibrary as Library;
+    const merged = mergeLibrary(base, { version: 2, fallbacks: [], entries: [{ id: "baguette", words: ["baguettes?"], answer: "Nouvelle." }, { id: "neuf", words: ["pomme"], answer: "Une pomme." }] });
+    assert.equal(matchAnswer("la baguette", merged)?.answer, "Nouvelle.");
+    assert.equal(matchAnswer("une pomme", merged)?.id, "neuf");
+    assert.equal(merged.entries.length, base.entries.length + 1);
+  });
+  it("tous les mots-clés sont des expressions valides", () => {
+    for (const entry of (bundledLibrary as Library).entries) {
+      for (const word of entry.words) assert.doesNotThrow(() => new RegExp(word), `${entry.id}: ${word}`);
+    }
+  });
+});
