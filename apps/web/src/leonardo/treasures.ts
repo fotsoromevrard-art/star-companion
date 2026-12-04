@@ -5,6 +5,7 @@
  * Pour en ajouter un : une entrée dans TREASURES suffit.
  */
 import type { ProgressState, TurnSignals } from "./progression";
+import extraSecrets from "./secrets.json";
 import { hasAnyWord } from "./text";
 
 export type TreasureOrigin = "histoire" | "fiction" | "mixte";
@@ -23,7 +24,7 @@ export type Treasure = {
   isOpen: (state: ProgressState, turn: TurnSignals) => boolean;
 };
 
-export const TREASURES: Treasure[] = [
+const CORE_TREASURES: Treasure[] = [
   {
     id: "baguette",
     kind: "tresor",
@@ -157,5 +158,21 @@ export const TREASURES: Treasure[] = [
     isOpen: (_state, turn) => hasAnyWord(turn.text, ["me revoila", "me revoici", "de retour", "je reviens", "chandelle", "je suis revenu"])
   }
 ];
+
+type ExtraSecret = { id: string; title: string; riddle: string; origin: TreasureOrigin; words: string[]; page: string };
+
+/** Secrets ajoutés dans secrets.json : une entrée par secret, ouverte par une question sur son sujet. */
+const EXTRA_TREASURES: Treasure[] = (extraSecrets as ExtraSecret[]).map((secret) => ({
+  id: secret.id,
+  kind: "secret",
+  title: secret.title,
+  riddle: secret.riddle,
+  origin: secret.origin,
+  page: secret.page,
+  reveal: `Confie ce secret avec naturel, en précisant s'il s'agit d'un fait ou d'une rêverie : ${secret.page}`,
+  isOpen: (_state, turn) => hasAnyWord(turn.text, secret.words)
+}));
+
+export const TREASURES: Treasure[] = [...CORE_TREASURES, ...EXTRA_TREASURES];
 
 export const treasureById = (id: string) => TREASURES.find((treasure) => treasure.id === id);

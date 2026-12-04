@@ -114,12 +114,13 @@ export function NotebookSheet({ characterId, onClose, onOpenSession }: { charact
               </article>
             );
           })}
-          {sealed.map((treasure) => (
+          {sealed.slice(0, 4).map((treasure) => (
             <article key={treasure.id} className="leo-card leo-locked">
               <h3>À découvrir</h3>
               <p>{treasure.riddle}</p>
             </article>
           ))}
+          {sealed.length > 4 ? <p className="leo-hint">Et {sealed.length - 4} autres secrets à découvrir en posant tes questions.</p> : null}
           <h2 className="leo-heading">Sujets explorés</h2>
           {Object.keys(state.themes).length === 0 ? <p className="leo-hint">Aucun pour le moment.</p> : null}
           <div className="leo-openers">

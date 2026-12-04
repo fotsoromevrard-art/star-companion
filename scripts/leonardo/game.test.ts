@@ -40,8 +40,18 @@ describe("progression par la curiosité", () => {
     ];
     for (const [question, id] of cases) assert.ok(opened([ask(question)]).includes(id), `${id} : ${question}`);
   });
-  it("chaque trésor a une question qui l'ouvre", () => {
-    assert.equal(TREASURES.length, 13);
+  it("a des secrets à l'identifiant unique, avec une origine annoncée", () => {
+    assert.ok(TREASURES.length >= 40);
+    assert.equal(new Set(TREASURES.map((t) => t.id)).size, TREASURES.length);
+    for (const t of TREASURES) assert.ok(["histoire", "mixte", "fiction"].includes(t.origin), t.id);
+  });
+  it("ouvre les nouveaux secrets par une simple question", () => {
+    const cases: Array<[string, string]> = [
+      ["Peux-tu m'expliquer le parachute ?", "s-parachute"], ["As-tu inventé une voiture ?", "s-voiture"], ["Que sais-tu de l'électricité ?", "s-lampe"],
+      ["Connais-tu internet ?", "s-livre"], ["Peut-on rester sous l'eau ?", "s-sous-marin"], ["As-tu dessiné une bicyclette ?", "s-velo"],
+      ["Qu'est-ce que la camera obscura ?", "s-camera"], ["Parle-moi du pont du sultan", "s-pont-corne"]
+    ];
+    for (const [question, id] of cases) assert.ok(opened([ask(question)]).includes(id), `${id} : ${question}`);
   });
   it("lie une découverte à la question qui l'a provoquée", () => {
     const messages = [ask("Raconte ton enfance à Vinci"), ask("Quel est ton premier souvenir ?")];
