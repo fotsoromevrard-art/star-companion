@@ -13,11 +13,9 @@ type Props = {
   onHome: () => void;
   onTopics: () => void;
   onNotebook: () => void;
-  onHistory: () => void;
-  onSettings: () => void;
 };
 
-export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onTopics, onNotebook, onHistory }: Props) {
+export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onTopics, onNotebook }: Props) {
   const talk = useConversation(characterId, chatId);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -62,7 +60,6 @@ export function AtelierScreen({ characterId, chatId, draft, onDraft, onHome, onT
           <span className="leo-bar-space" />
           <button type="button" className="leo-icon" onClick={onTopics} aria-label="Sujets"><Icon name="doors" /></button>
           <button type="button" className="leo-icon" onClick={onNotebook} aria-label="Carnet de découvertes"><Icon name="book" /></button>
-          <button type="button" className="leo-icon" onClick={onHistory} aria-label="Conversations précédentes"><Icon name="clock" /></button>
         </nav>
       </header>
 

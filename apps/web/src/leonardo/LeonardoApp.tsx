@@ -1,18 +1,16 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../lib/api";
 import { useMobileViewport } from "../lib/useMobileViewport";
 import { AtelierScreen } from "./AtelierScreen";
 import { Icon } from "./icons";
 import { Scene } from "./Scene";
-import { HistorySheet, NotebookSheet, TopicsSheet } from "./Sheets";
+import { NotebookSheet, TopicsSheet } from "./Sheets";
 import { SettingsScreen } from "./SettingsScreen";
 import { ensureLeonardo, resumeSession } from "./service";
 
-const AdvancedSettings = lazy(() => import("./AdvancedSettings"));
-
 type Route = {
-  screen: "home" | "atelier" | "settings" | "advanced";
-  sheet?: "topics" | "notebook" | "history";
+  screen: "home" | "atelier" | "settings";
+  sheet?: "topics" | "notebook";
   chatId?: string;
 };
 
@@ -105,12 +103,6 @@ export function LeonardoApp() {
     closeSheetThen(() => swap({ screen: "atelier", chatId }));
   };
 
-  const replaceRemovedSession = (chatId: string) =>
-    closeSheetThen(() => {
-      swap({ screen: "atelier", chatId });
-      go({ screen: "atelier", chatId, sheet: "history" });
-    });
-
   if (boot === "locked") return <LockScreen onUnlocked={() => void start()} />;
 
   return (
@@ -134,9 +126,6 @@ export function LeonardoApp() {
             <button type="button" className="leo-button leo-primary" disabled={boot !== "ready" || entering} onClick={() => void enter()}>
               Entrer dans l'atelier
             </button>
-            <button type="button" className="leo-button" disabled={boot !== "ready"} onClick={() => go({ screen: "home", sheet: "notebook" })}>
-              <Icon name="book" /> Carnet de découvertes
-            </button>
             <button type="button" className="leo-button leo-quiet" disabled={boot !== "ready"} onClick={() => go({ screen: "settings" })}>
               <Icon name="gear" /> Réglages
             </button>
@@ -154,32 +143,16 @@ export function LeonardoApp() {
           onHome={back}
           onTopics={() => go({ ...route, sheet: "topics" })}
           onNotebook={() => go({ ...route, sheet: "notebook" })}
-          onHistory={() => go({ ...route, sheet: "history" })}
-          onSettings={() => go({ screen: "settings" })}
         />
       ) : null}
 
-      {route.screen === "settings" ? <SettingsScreen onBack={back} onAdvanced={() => go({ screen: "advanced" })} /> : null}
-      {route.screen === "advanced" ? (
-        <Suspense fallback={<p className="leo-hint">Ouverture…</p>}>
-          <AdvancedSettings onBack={back} />
-        </Suspense>
-      ) : null}
+      {route.screen === "settings" ? <SettingsScreen onBack={back} /> : null}
 
       {characterId && route.sheet === "topics" ? (
         <TopicsSheet characterId={characterId} onClose={back} onPick={(question) => { setDraft(question); back(); }} />
       ) : null}
       {characterId && route.sheet === "notebook" ? (
         <NotebookSheet characterId={characterId} onClose={back} onOpenSession={openSession} />
-      ) : null}
-      {characterId && route.sheet === "history" && route.chatId ? (
-        <HistorySheet
-          characterId={characterId}
-          currentChatId={route.chatId}
-          onClose={back}
-          onOpenSession={openSession}
-          onCurrentRemoved={replaceRemovedSession}
-        />
       ) : null}
     </main>
   );

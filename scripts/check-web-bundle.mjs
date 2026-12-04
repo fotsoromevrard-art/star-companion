@@ -43,8 +43,8 @@ if (initialJavaScriptBytes > maxInitialJavaScriptBytes) {
   );
 }
 
-// The game screens load up front; the full technical settings stay behind a lazy chunk.
-const requiredPageChunks = ["src/leonardo/AdvancedSettings.tsx"];
+// The game has no lazy page chunk any more: all its screens load up front.
+const requiredPageChunks = [];
 // Vite may key a lazy chunk by its generated name rather than by its source path.
 const isLazyChunkOf = (key, page) =>
   !staticEntries.has(key) && (key === page || manifest[key]?.name === path.basename(page, ".tsx"));

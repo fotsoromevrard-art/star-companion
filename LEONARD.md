@@ -23,29 +23,22 @@ L'exécution peut finir en rouge à la dernière étape (les tests) alors que l'
 Si elle échoue **avant**, copier le message d'erreur : c'est lui qui permettra de corriger.
 
 > **Avant une mise à jour.** Cet APK d'essai est signé avec une clé temporaire, différente à chaque
-> fabrication. Android demandera de désinstaller l'ancienne version, ce qui efface les conversations et
-> le carnet. Faire d'abord une sauvegarde (*Réglages → Réglages avancés*).
+> fabrication. Android demandera de désinstaller l'ancienne version, ce qui efface la conversation et
+> le carnet (l'application n'a plus de sauvegarde intégrée).
 > Pour des mises à jour sans perte, ou une publication, il faut une clé de signature durable
 > (voir `scripts/release/` et `.github/workflows/release.yml`).
 
-## 2. Donner une voix à Léonard
+## 2. Les réponses de Léonard
 
-Dans l'application : **Réglages**.
+Il n'y a ni intelligence artificielle, ni clé API, ni compte : Léonard répond avec une bibliothèque
+de réponses écrites à l'avance, dans `apps/web/src/leonardo/library.json`.
 
-| Fournisseur | À renseigner |
-| --- | --- |
-| Anthropic (Claude) | clé API, modèle |
-| Google (Gemini) | clé API, modèle |
-| OpenAI ou service compatible | adresse, clé API, modèle |
-
-*Enregistrer et tester* confirme que la connexion fonctionne. L'usage d'une API est en général payant,
-à la consommation, et distinct d'un abonnement à une application de discussion.
-
-**Sécurité de la clé.** Aucune clé n'est dans le code ni dans l'APK : chaque joueur saisit la sienne,
-qui reste sur son téléphone. Le moteur d'origine la chiffre avec un secret par défaut présent dans le
-code : cela la masque, sans la protéger contre quelqu'un qui a accès aux données de l'application.
-Utiliser une clé dédiée avec un plafond de dépense. Pour distribuer le jeu sans demander de clé aux
-joueurs, il faudrait un serveur intermédiaire qui garde la vôtre (non fourni ici).
+- Chaque entrée a un `id`, des mots qui la déclenchent (`words`) et la réponse (`answer`).
+- Une question reçoit toujours la même réponse. Sans mot reconnu, Léonard donne une esquive (`fallbacks`).
+- En cas d'égalité, l'entrée la plus haute dans la liste gagne.
+- Le fichier est aussi téléchargé en ligne au démarrage (adresse `REMOTE_URL` dans `library.ts`) :
+  modifier ce fichier sur GitHub met à jour les téléphones sans nouvel APK.
+- Vérification : `npm run test:leonardo`.
 
 ## 3. Changer l'image de Léonard
 
@@ -84,12 +77,11 @@ Tout est dans `apps/web/src/leonardo/`.
 
 ## 5. Ce qui vient de Star Companion
 
-**Conservé :** moteur de conversation en flux, fournisseurs d'IA, mémoire des échanges, base locale,
-voix (dictée, si le fournisseur la prend en charge), sauvegardes, moteur embarqué Android.
+**Conservé :** base locale et enregistrement des échanges,
+moteur embarqué Android.
 
 **Masqué :** l'ancienne interface (liste de personnages, etc.). Son code est toujours présent mais n'est
-plus affiché, hormis la page des réglages avancés (en anglais), qui peut donner accès à des options du
-moteur d'origine.
+plus affiché, y compris les réglages avancés et le choix d'un fournisseur d'IA.
 
 **Désactivé :** le déclenchement automatique de `ci.yml`, dont les tests de bout en bout visent
 l'ancienne interface.
